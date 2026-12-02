@@ -172,11 +172,11 @@ const umair = {
 ## 🔨 Recently Updated
 
 <!--START_SECTION:recent-->
-- **[fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp)** — My first-semester C project rebuilt in modern C++17: live horoscopes, tarot, planetary… · `C` · <sub>updated Nov 15, 2026</sub>
-- **[Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio)** — A personal portfolio website built using React, showcasing my projects, skills, and… · `JavaScript` · <sub>updated Nov 11, 2026</sub>
-- **[attendy](https://github.com/Umair-Habibx123/attendy)** — Team attendance app (Flutter + Firebase): one-tap check-ins on server time… · `Dart` · <sub>updated Nov 10, 2026</sub>
-- **[firestream](https://github.com/Umair-Habibx123/firestream)** — Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images… · `Dart` · <sub>updated Nov 9, 2026</sub>
-- **[attendy-sqlite](https://github.com/Umair-Habibx123/attendy-sqlite)** — Offline attendance app for Android (Flutter + SQLite): check-ins, leave and admin… · `Dart` · <sub>updated Nov 9, 2026</sub>
+- **[firestream](https://github.com/Umair-Habibx123/firestream)** — Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images… · `Dart` · <sub>updated Dec 1, 2026</sub>
+- **[attendy-sqlite](https://github.com/Umair-Habibx123/attendy-sqlite)** — Offline attendance app for Android (Flutter + SQLite): check-ins, leave and admin… · `Dart` · <sub>updated Dec 1, 2026</sub>
+- **[gemini-ai-app](https://github.com/Umair-Habibx123/gemini-ai-app)** — Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video… · `Dart` · <sub>updated Dec 1, 2026</sub>
+- **[attendy](https://github.com/Umair-Habibx123/attendy)** — Team attendance app (Flutter + Firebase): one-tap check-ins on server time… · `Dart` · <sub>updated Dec 1, 2026</sub>
+- **[news-app](https://github.com/Umair-Habibx123/news-app)** — Flutter news reader for Android: headlines by category, search, offline bookmarks… · `Dart` · <sub>updated Dec 1, 2026</sub>
 <!--END_SECTION:recent-->
 
 ## ⚡ Recent Activity
@@ -224,6 +224,6 @@ The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/umair-hab
 
 <p align="center">
 <!--START_SECTION:updated-->
-<sub>Updated automatically from live GitHub data · Dec 1, 2026, 2:10 AM UTC</sub>
+<sub>Updated automatically from live GitHub data · Dec 2, 2026, 2:37 AM UTC</sub>
 <!--END_SECTION:updated-->
 </p>
