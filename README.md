@@ -30,50 +30,18 @@
 
 <!-- Pin repositories on your profile to choose these. Otherwise the best public repos are picked. -->
 <!--START_SECTION:featured-->
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/collaborative-edge">collaborative-edge</a></h3>
-<p>MERN portal connecting industry, teachers and students around final-year projects: post ideas, approve, supervise, submit and evaluate. Includes a…</p>
-<p><code>JavaScript</code> &nbsp;·&nbsp; <a href="https://collaborative-edge.vercel.app">Live demo</a></p>
-<p><sub><code>#fyp</code> <code>#javascript</code> <code>#mern-stack</code> <code>#nodejs</code></sub></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/firestream">firestream</a></h3>
-<p>Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images, files and voice notes, admin-controlled groups, online…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
-<p><sub><code>#android-app</code> <code>#chat-application</code> <code>#dart</code> <code>#firebase</code></sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/pakistan-education-portal">pakistan-education-portal</a></h3>
-<p>Angular 16 frontend for searching Pakistani universities and programs and applying for admission, with an admin panel. Built with a team during my…</p>
-<p><code>TypeScript</code> &nbsp;·&nbsp; <a href="https://pakistaneducationportal.com">Live demo</a></p>
-<p><sub><code>#angular</code> <code>#bootstrap</code> <code>#educational-project</code> <code>#portal</code></sub></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/ec3-store">ec3-store</a></h3>
-<p>Full-stack React e-commerce store: Firebase auth and Firestore, Stripe checkout with server-side pricing, cash on delivery, and an admin dashboard.</p>
-<p><code>JavaScript</code> &nbsp;·&nbsp; <a href="https://ec3store.vercel.app">Live demo</a></p>
-<p><sub><code>#ecommerce</code> <code>#ecommerce-website</code> <code>#firebase</code> <code>#full-stack</code></sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/gemini-ai-app">gemini-ai-app</a></h3>
-<p>Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video, PDFs and files, streamed Markdown answers, model fallback…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
-<p><sub><code>#android-app</code> <code>#api</code> <code>#chatbot</code> <code>#dart</code></sub></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Umair-Habibx123/news-app">news-app</a></h3>
-<p>Flutter news reader for Android: headlines by category, search, offline bookmarks, English/Urdu/Arabic UI, light and dark themes. Signed APKs in…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
-<p><sub><code>#android-app</code> <code>#apis</code> <code>#dart</code> <code>#flutter</code></sub></p>
-</td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://github.com/Umair-Habibx123/collaborative-edge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/collaborative-edge-dark.svg" /><img src="./assets/generated/projects/collaborative-edge-light.svg" width="49%" alt="collaborative-edge: MERN portal connecting industry, teachers and students around final-year projects: post ideas, approve, supervise…" /></picture></a>
+  <a href="https://github.com/Umair-Habibx123/firestream"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/firestream-dark.svg" /><img src="./assets/generated/projects/firestream-light.svg" width="49%" alt="firestream: Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images, files and voice notes…" /></picture></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Umair-Habibx123/pakistan-education-portal"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/pakistan-education-portal-dark.svg" /><img src="./assets/generated/projects/pakistan-education-portal-light.svg" width="49%" alt="pakistan-education-portal: Angular 16 frontend for searching Pakistani universities and programs and applying for admission, with an admin panel…" /></picture></a>
+  <a href="https://github.com/Umair-Habibx123/ec3-store"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/ec3-store-dark.svg" /><img src="./assets/generated/projects/ec3-store-light.svg" width="49%" alt="ec3-store: Full-stack React e-commerce store: Firebase auth and Firestore, Stripe checkout with server-side pricing, cash on…" /></picture></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Umair-Habibx123/gemini-ai-app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/gemini-ai-app-dark.svg" /><img src="./assets/generated/projects/gemini-ai-app-light.svg" width="49%" alt="gemini-ai-app: Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video, PDFs and files, streamed…" /></picture></a>
+  <a href="https://github.com/Umair-Habibx123/news-app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/news-app-dark.svg" /><img src="./assets/generated/projects/news-app-light.svg" width="49%" alt="news-app: Flutter news reader for Android: headlines by category, search, offline bookmarks, English/Urdu/Arabic UI, light and…" /></picture></a>
+</p>
 <!--END_SECTION:featured-->
 
 ## About me
@@ -146,11 +114,11 @@ rather than demos: each one has CI, versioned releases and documentation.
 ## Recently updated
 
 <!--START_SECTION:recent-->
+- **[Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio)** — A personal portfolio website built using React, showcasing my projects, skills, and… · `JavaScript` · <sub>updated Dec 9, 2026</sub>
 - **[firestream](https://github.com/Umair-Habibx123/firestream)** — Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images… · `Dart` · <sub>updated Dec 1, 2026</sub>
 - **[attendy-sqlite](https://github.com/Umair-Habibx123/attendy-sqlite)** — Offline attendance app for Android (Flutter + SQLite): check-ins, leave and admin… · `Dart` · <sub>updated Dec 1, 2026</sub>
 - **[gemini-ai-app](https://github.com/Umair-Habibx123/gemini-ai-app)** — Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video… · `Dart` · <sub>updated Dec 1, 2026</sub>
 - **[attendy](https://github.com/Umair-Habibx123/attendy)** — Team attendance app (Flutter + Firebase): one-tap check-ins on server time… · `Dart` · <sub>updated Dec 1, 2026</sub>
-- **[news-app](https://github.com/Umair-Habibx123/news-app)** — Flutter news reader for Android: headlines by category, search, offline bookmarks… · `Dart` · <sub>updated Dec 1, 2026</sub>
 <!--END_SECTION:recent-->
 
 ## Recent activity
@@ -186,6 +154,6 @@ and the [portfolio](https://umairhabib.vercel.app/?ref=github-profile) has my pr
 
 <p align="center">
 <!--START_SECTION:updated-->
-<sub>Updated automatically from live GitHub data · Dec 9, 2026, 3:00 PM UTC</sub>
+<sub>Updated automatically from live GitHub data · Dec 9, 2026, 3:08 PM UTC</sub>
 <!--END_SECTION:updated-->
 </p>

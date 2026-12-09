@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="196" viewBox="0 0 420 196" role="img" aria-label="pakistan-education-portal: Angular 16 frontend for searching Pakistani universities and programs and applying for admission, with an admin panel. Built with a team during my internship at AIMS Soft.">
+<defs>
+  <linearGradient id="ppakistan-edu-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+  <clipPath id="ppakistan-edu-c"><rect width="420" height="196" rx="14"/></clipPath>
+</defs>
+<style>
+  text { font-family: 'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif; }
+  .mono { font-family: ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace; }
+  .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; } }
+</style>
+<g clip-path="url(#ppakistan-edu-c)">
+  <rect width="420" height="196" fill="#fbfbfc"/>
+  <rect width="420" height="2" fill="url(#ppakistan-edu-g)"/>
+</g>
+<rect x="0.5" y="0.5" width="419" height="195" rx="14" fill="none" stroke="#e3e3e8"/>
+
+
+<g class="in"><text x="28" y="44" font-size="16.5" font-weight="600" fill="#1f1f1f">pakistan-education-portal</text>
+<text x="28" y="66" font-size="11" fill="#9999a1" class="mono">#angular  #bootstrap  #educational-project</text>
+<text x="28" y="96" font-size="13" fill="#66666e">Angular 16 frontend for searching Pakistani</text>
+<text x="28" y="116" font-size="13" fill="#66666e">universities and programs and applying for admission,</text>
+<text x="28" y="136" font-size="13" fill="#66666e">with an admin panel. Built with a team during my…</text>
+<circle cx="33" cy="165" r="5" fill="#3178c6"/><text x="44" y="169" font-size="12" fill="#66666e">TypeScript</text>
+<g><rect x="314" y="152" width="78" height="24" rx="12" fill="none" stroke="url(#ppakistan-edu-g)"/>
+<text x="353" y="168" font-size="11.5" text-anchor="middle" fill="#1f1f1f">Live demo</text></g></g>
+</svg>
