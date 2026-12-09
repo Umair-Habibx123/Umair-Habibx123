@@ -52,7 +52,9 @@ async function fetchLive() {
 
   const base = await gql(`query($login: String!) {
     user(login: $login) {
-      login name createdAt
+      login name createdAt bio company location websiteUrl email
+      status { message }
+      socialAccounts(first: 10) { nodes { provider displayName url } }
       followers { totalCount }
       pullRequests { totalCount }
       contributionsCollection { contributionYears }
@@ -112,7 +114,12 @@ async function fetchLive() {
     .catch((err) => { console.warn(`Recent work unavailable: ${err.message}`); return emptyRecent; });
 
   return {
-    user: { login: u.login, name: u.name || u.login, createdAt: u.createdAt, followers: u.followers.totalCount, pullRequests: u.pullRequests.totalCount },
+    user: {
+      login: u.login, name: u.name || u.login, createdAt: u.createdAt, followers: u.followers.totalCount, pullRequests: u.pullRequests.totalCount,
+      bio: u.bio || '', company: u.company || '', location: u.location || '', website: u.websiteUrl || '', email: u.email || '',
+      status: u.status ? u.status.message || '' : '',
+      socials: (u.socialAccounts ? u.socialAccounts.nodes : []).map((a) => ({ provider: a.provider, name: a.displayName, url: a.url })),
+    },
     pinned: u.pinnedItems.nodes.map((n) => n.name),
     repos: repos.map((r) => ({
       name: r.name, description: r.description || '', url: r.url, homepage: r.homepageUrl || '',
@@ -413,16 +420,36 @@ function heatmapCard(stats, t) {
 
 /* ---------------- Header and project cards ---------------- */
 
-// Hand-written facts for the header. Edit these when your role or focus changes.
-const PROFILE = {
-  name: 'Umair Habib',
-  role: 'Associate Software Engineer at GalvanAI',
-  place: 'Islamabad, Pakistan',
-  line: 'From the schema to the screen',
-  about: ['Multi-tenant SaaS on Next.js, FastAPI and PostgreSQL,', 'AI features with OpenAI and Gemini, and Flutter apps on Android.'],
-  stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Flutter', 'OpenAI', 'Docker'],
-  now: [['Building', 'a SaaS template: auth, roles, billing'], ['Shipping', 'AI products for GalvanAI clients'], ['Open to', 'collaboration on SaaS, AI and mobile']],
-};
+/**
+ * The facts for the header, about and tech cards, all taken from the GitHub data:
+ * the profile fields (name, bio, company, location, website, status, social accounts)
+ * and what the public repositories show (languages, topics, latest push).
+ * To change what they say, edit your GitHub profile or your repositories' topics.
+ */
+function profileFacts(data, stats, langs) {
+  const u = data.user;
+  const own = data.repos.filter((r) => !r.isFork && !CONFIG.excludeRepos.includes(r.name));
+  const topicCount = new Map();
+  for (const r of own) for (const tp of r.topics) topicCount.set(tp, (topicCount.get(tp) || 0) + 1);
+  const topics = [...topicCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
+  const latest = own.slice().sort((a, b) => b.pushedAt.localeCompare(a.pushedAt))[0];
+  return {
+    login: u.login,
+    name: u.name || u.login,
+    bio: (u.bio || '').replace(/\s+/g, ' ').trim(),
+    company: (u.company || '').trim(),
+    location: (u.location || '').trim(),
+    status: (u.status || '').trim(),
+    since: stats.since,
+    languages: langs.filter((l) => l.name !== 'Other').map((l) => l.name),
+    topLanguage: langs[0],
+    topics,
+    latest,
+    repos: own.length,
+    stars: stats.stars,
+    followers: u.followers || 0,
+  };
+}
 
 /** Rough text width for the card fonts, so chips and wrapped lines fit without measuring. */
 const textW = (s, size, mono = false) => [...String(s)].length * size * (mono ? 0.61 : 0.56);
@@ -452,76 +479,91 @@ function chips(list, x, y, t, mono = true) {
   }).join('\n');
 }
 
-function headerCard(stats, langs, t) {
-  const w = 860, h = 306, id = 'hd', P = PROFILE;
+function headerCard(F, stats, t) {
+  const w = 860, h = 306, id = 'hd';
   const dots = [];
   for (let gx = 0; gx < 14; gx += 1) for (let gy = 0; gy < 10; gy += 1) dots.push(`<circle cx="${560 + gx * 22}" cy="${24 + gy * 22}" r="1" fill="${t.border}"/>`);
-  const nowRows = P.now.map(([k, v], i) => `<g class="in" style="animation-delay:${200 + i * 70}ms">
+  const day = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const now = [
+    F.status ? ['status', F.status] : null,
+    F.latest ? ['latest push', `${F.latest.name} · ${day(F.latest.pushedAt)}`] : null,
+    F.topLanguage ? ['most used', `${F.topLanguage.name} · ${F.topLanguage.pct.toFixed(0)}% of my code`] : null,
+    ['on GitHub', `since ${F.since} · ${num(F.repos)} public repos`],
+  ].filter(Boolean).slice(0, 3);
+  const nowRows = now.map(([k, v], i) => `<g>
   <rect x="566" y="${112 + i * 52}" width="8" height="8" rx="2" fill="${[t.g1, t.g2, t.g3][i % 3]}"/>
-  <text x="586" y="${121 + i * 52}" font-size="11" fill="${t.faint}" class="mono">${esc(k.toLowerCase())}</text>
-  <text x="586" y="${140 + i * 52}" font-size="13" fill="${t.text}">${esc(v)}</text>
+  <text x="586" y="${121 + i * 52}" font-size="11" fill="${t.faint}" class="mono">${esc(k)}</text>
+  <text x="586" y="${140 + i * 52}" font-size="13" fill="${t.text}">${esc(clip(v, 34))}</text>
 </g>`).join('\n');
+  const top = [F.location, `@${F.login}`].filter(Boolean).join(' · ');
+  const bio = wrap(F.bio, 62, 3);
   const body = `<g opacity=".55">${dots.join('')}</g>
 <rect x="544" y="88" width="288" height="176" rx="12" fill="${t.panel}" stroke="${t.border}"/>
 <text x="566" y="80" font-size="11" fill="${t.faint}" class="mono">now</text>
 ${nowRows}
-<g class="in">
-  <text x="40" y="70" font-size="12.5" fill="${t.muted}" class="mono">${esc(P.place)}</text>
-  <text x="40" y="122" font-size="44" font-weight="700" fill="${t.text}" letter-spacing="-1.2">${esc(P.name)}</text>
-  <text x="40" y="152" font-size="15" fill="${t.muted}">${esc(P.role)}</text>
-</g>
-<g class="in" style="animation-delay:100ms">
-  <text x="40" y="196" font-size="20" font-weight="600" fill="url(#${id}-g)">${esc(P.line)}</text>
-  ${P.about.map((l, i) => `<text x="40" y="${222 + i * 19}" font-size="13" fill="${t.muted}">${esc(l)}</text>`).join('\n  ')}
-</g>
-<g class="in" style="animation-delay:160ms">${chips(P.stack, 40, 258, t)}</g>`;
-  // frame() draws a title; the header has none, so pass an empty one
-  return frame(w, h, t, id, '', '', body, `${P.name}, ${P.role}. ${P.line}. ${P.about.join(' ')}`);
+<text x="40" y="70" font-size="12.5" fill="${t.muted}" class="mono">${esc(top)}</text>
+<text x="40" y="122" font-size="44" font-weight="700" fill="${t.text}" letter-spacing="-1.2">${esc(F.name)}</text>
+${F.company ? `<text x="40" y="156" font-size="18" font-weight="600" fill="url(#${id}-g)">${esc(F.company)}</text>` : ''}
+${bio.map((l, i) => `<text x="40" y="${(F.company ? 186 : 158) + i * 20}" font-size="13" fill="${t.muted}">${esc(l)}</text>`).join('\n')}
+${chips(F.languages.slice(0, 6), 40, Math.max(222, (F.company ? 186 : 158) + bio.length * 20 + 18), t)}`;
+  return frame(w, h, t, id, '', '', body, `${F.name}${F.company ? `, ${F.company}` : ''}. ${F.bio}`);
 }
 
-/** "About me" as a styled code block, a short paragraph and the manga art still. */
-function aboutCard(t, portrait) {
+/** "About me" as a code block of real profile data, a sentence of real numbers, and the manga art still. */
+function aboutCard(F, stats, t, portrait) {
   const w = 860, h = 378, id = 'ab';
+  const list = (xs) => `[${xs.map((x) => `"${x}"`).join(', ')}]`;
   const fields = [
-    ['role', '"Associate Software Engineer @ GalvanAI"'],
-    ['based', '"Islamabad, Pakistan"'],
-    ['education', '"BS Software Engineering, NUML (2021–2025)"'],
-    ['builds', '["Multi-tenant SaaS", "AI products", "Flutter apps"]'],
-    ['web', '["Next.js", "React", "TypeScript", "Tailwind CSS"]'],
-    ['backend', '["FastAPI", "Node.js", "PostgreSQL", "Stripe"]'],
-    ['mobile', '["Flutter", "Dart", "Firebase"]'],
-    ['shipping', '["Docker", "GitHub Actions", "Terraform", "AWS"]'],
-  ];
-  // strings in pink, keys muted, punctuation faint
-  const value = (v) => esc(v).replace(/(&quot;[^&]*?&quot;)/g, `<tspan fill="${t.g2}">$1</tspan>`);
-  const code = [`<tspan fill="${t.g1}">const</tspan> <tspan fill="${t.text}">umair</tspan> <tspan fill="${t.faint}">= {</tspan>`,
-    ...fields.map(([k, v]) => `  <tspan fill="${t.muted}">${k}:</tspan>${' '.repeat(11 - k.length)}${value(v)}<tspan fill="${t.faint}">,</tspan>`),
+    ['name', `"${F.name}"`],
+    F.company && ['company', `"${F.company}"`],
+    F.location && ['location', `"${F.location}"`],
+    ['onGitHub', `"since ${F.since}"`],
+    ['languages', list(F.languages.slice(0, 4))],
+    F.topics.length && ['topics', list(F.topics.slice(0, 4))],
+    ['repos', `${F.repos}`],
+    ['followers', `${F.followers}`],
+  ].filter(Boolean);
+  const value = (v) => esc(clip(v, 58)).replace(/(&quot;[^&]*?&quot;)/g, `<tspan fill="${t.g2}">$1</tspan>`).replace(/^(\d+)$/, `<tspan fill="${t.g3}">$1</tspan>`);
+  const code = [`<tspan fill="${t.g1}">const</tspan> <tspan fill="${t.text}">${esc(F.login.toLowerCase().replace(/[^a-z0-9]/g, ''))}</tspan> <tspan fill="${t.faint}">= {</tspan>`,
+    ...fields.map(([k, v]) => `  <tspan fill="${t.muted}">${k}:</tspan>${' '.repeat(Math.max(1, 11 - k.length))}${value(v)}<tspan fill="${t.faint}">,</tspan>`),
     `<tspan fill="${t.faint}">};</tspan>`];
   const lines = code.map((l, i) => `<text x="52" y="${92 + i * 20}" font-size="12" fill="${t.muted}" class="mono" xml:space="preserve">${l}</text>`).join('\n');
-  const para = ['At GalvanAI I lead the company\'s SaaS base template (auth with MFA and passkeys, roles,',
-    'organizations, Stripe billing) and build AI products for clients. Outside work I ship complete apps:',
-    'each one has CI, versioned releases and documentation.'];
+  const para = wrap(`${F.bio ? `${F.bio}. ` : ''}${num(stats.lastYear)} contributions in the last 12 months across ${num(F.repos)} public repositories, with ${num(stats.stars)} stars so far.`.replace(/\.\. /, '. '), 104, 3);
   const img = portrait ? `<clipPath id="${id}-pc"><rect x="604" y="64" width="228" height="228" rx="10"/></clipPath>
 <image href="data:image/jpeg;base64,${portrait}" x="604" y="40" width="228" height="284" clip-path="url(#${id}-pc)" preserveAspectRatio="xMidYMid slice"/>
 <rect x="604" y="64" width="228" height="228" rx="10" fill="none" stroke="${t.border}"/>` : '';
   const body = `<rect x="28" y="64" width="556" height="228" rx="10" fill="${t.panel}" stroke="${t.border}"/>
-<g class="in">${lines}</g>
+${lines}
 ${img}
 ${para.map((l, i) => `<text x="28" y="${318 + i * 18}" font-size="12.5" fill="${t.muted}">${esc(l)}</text>`).join('\n')}`;
-  return frame(w, h, t, id, 'About me', 'umair.ts', body, 'About me: Associate Software Engineer at GalvanAI in Islamabad. Builds multi-tenant SaaS, AI products and Flutter apps.');
+  return frame(w, h, t, id, 'About me', `${F.login}.ts`, body, `About ${F.name}: ${F.bio}`);
 }
 
-// Tech stack groups; icons come from skillicons.dev and are embedded, so the card has no outside requests.
-const STACK = [
-  ['Web', ['nextjs', 'react', 'ts', 'tailwind']],
-  ['Backend', ['fastapi', 'nodejs', 'postgres', 'python']],
-  ['Mobile', ['flutter', 'dart', 'firebase', 'androidstudio']],
-  ['Shipping', ['docker', 'githubactions', 'terraform', 'aws', 'nginx']],
-];
+// skillicons.dev ids for GitHub language names and common repository topics. The card shows
+// only what the data contains: your top languages, then the tools your repositories are tagged with.
+const ICON_FOR = {
+  JavaScript: 'js', TypeScript: 'ts', Python: 'py', Dart: 'dart', 'C++': 'cpp', C: 'c', 'C#': 'cs', Java: 'java', Kotlin: 'kotlin',
+  Go: 'go', Rust: 'rust', PHP: 'php', Ruby: 'ruby', Swift: 'swift', HTML: 'html', CSS: 'css', SCSS: 'sass', Shell: 'bash',
+  Vue: 'vue', Svelte: 'svelte', 'Jupyter Notebook': 'py', Dockerfile: 'docker', HCL: 'terraform',
+  react: 'react', reactjs: 'react', nextjs: 'nextjs', 'next-js': 'nextjs', angular: 'angular', vue: 'vue', svelte: 'svelte',
+  tailwindcss: 'tailwind', tailwind: 'tailwind', bootstrap: 'bootstrap', nodejs: 'nodejs', 'node-js': 'nodejs', express: 'express',
+  expressjs: 'express', fastapi: 'fastapi', flask: 'flask', django: 'django', flutter: 'flutter', android: 'androidstudio',
+  'android-app': 'androidstudio', firebase: 'firebase', mongodb: 'mongodb', postgresql: 'postgres', postgres: 'postgres',
+  mysql: 'mysql', sqlite: 'sqlite', redis: 'redis', prisma: 'prisma', docker: 'docker', kubernetes: 'kubernetes', aws: 'aws',
+  terraform: 'terraform', nginx: 'nginx', vercel: 'vercel', 'github-actions': 'githubactions', stripe: 'stripe', opencv: 'opencv',
+  'socket-io': 'nodejs', graphql: 'graphql', vite: 'vite', electron: 'electron', unity: 'unity', 'mern-stack': 'mongodb',
+};
 
-async function fetchIcons(theme) {
+function stackGroups(F) {
+  const pick = (names) => [...new Set(names.map((n) => ICON_FOR[n] || ICON_FOR[String(n).toLowerCase()]).filter(Boolean))];
+  const langs = pick(F.languages).slice(0, 8);
+  const tools = pick(F.topics).filter((x) => !langs.includes(x)).slice(0, 8);
+  return [['Languages', langs], ['Tagged in my repos', tools]].filter(([, ids]) => ids.length);
+}
+
+async function fetchIcons(groups, theme) {
   const out = {};
-  for (const [, ids] of STACK) {
+  for (const [, ids] of groups) {
     try {
       const res = await fetch(`https://skillicons.dev/icons?i=${ids.join(',')}&theme=${theme}`);
       if (res.ok) out[ids.join(',')] = Buffer.from(await res.text()).toString('base64');
@@ -530,22 +572,35 @@ async function fetchIcons(theme) {
   return out;
 }
 
-function techCard(t, icons) {
-  const w = 860, h = 236, id = 'tc', size = 40;
-  const colW = (w - 56) / 2;
-  const groups = STACK.map(([name, ids], i) => {
-    const x = 28 + (i % 2) * colW, y = 72 + Math.floor(i / 2) * 76;
+function techCard(groups, t, icons) {
+  const w = 860, size = 40, id = 'tc';
+  const h = 72 + groups.length * 70 + 8;
+  const rows = groups.map(([name, ids], i) => {
+    const y = 70 + i * 70;
     const svg = icons[ids.join(',')];
     const iw = (size * (ids.length * 300 - 44)) / 256;
-    const art = svg ? `<image href="data:image/svg+xml;base64,${svg}" x="${x + 96}" y="${y}" width="${iw.toFixed(1)}" height="${size}"/>`
-      : `<text x="${x + 96}" y="${y + 25}" font-size="12.5" fill="${t.muted}" class="mono">${esc(ids.join(' · '))}</text>`;
-    return `<g class="in" style="animation-delay:${i * 60}ms">
-  <text x="${x}" y="${y + 25}" font-size="13" fill="${t.text}" font-weight="600">${esc(name)}</text>
-  ${art}
-</g>`;
+    const art = svg ? `<image href="data:image/svg+xml;base64,${svg}" x="196" y="${y}" width="${iw.toFixed(1)}" height="${size}"/>`
+      : `<text x="196" y="${y + 25}" font-size="12.5" fill="${t.muted}" class="mono">${esc(ids.join(' · '))}</text>`;
+    return `<text x="28" y="${y + 25}" font-size="13" fill="${t.text}" font-weight="600">${esc(name)}</text>\n${art}`;
   }).join('\n');
-  return frame(w, h, t, id, 'Tech stack', 'daily tools', `<rect x="${28 + colW - 14}" y="70" width="1" height="140" fill="${t.border}"/>${groups}`,
-    `Tech stack: ${STACK.map(([n, ids]) => `${n}: ${ids.join(', ')}`).join('; ')}`);
+  return frame(w, h, t, id, 'Tech stack', 'from my repositories', rows, `Tech stack: ${groups.map(([n, ids]) => `${n}: ${ids.join(', ')}`).join('; ')}`);
+}
+
+/** Links for the button row, from the profile: website, social accounts, public email. */
+function profileLinks(data) {
+  const u = data.user;
+  const out = [];
+  if (u.website) out.push({ label: 'Portfolio', url: /^https?:/.test(u.website) ? u.website : `https://${u.website}` });
+  const names = { LINKEDIN: 'LinkedIn', TWITTER: 'X', MASTODON: 'Mastodon', YOUTUBE: 'YouTube', INSTAGRAM: 'Instagram', FACEBOOK: 'Facebook', BLUESKY: 'Bluesky', NPM: 'npm', REDDIT: 'Reddit', TWITCH: 'Twitch', HOMETOWN: 'Hometown' };
+  for (const a of u.socials || []) out.push({ label: names[a.provider] || a.name || 'Link', url: a.url });
+  if (u.email) out.push({ label: 'Email', url: `mailto:${u.email}` });
+  return out.slice(0, 4);
+}
+
+function linksSection(links) {
+  if (!links.length) return '';
+  const btn = (l, i) => `  <a href="${html(l.url)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-${slug(l.label)}-dark.svg" /><img src="./assets/generated/button-${slug(l.label)}-light.svg" width="200" alt="${html(l.label)}" /></picture></a>`;
+  return `<p align="center">\n${links.map(btn).join('\n')}\n</p>`;
 }
 
 /** A small link button (the README wraps it in a link). */
@@ -741,6 +796,9 @@ async function main() {
   const langs = computeLanguages(data);
   const name = (data.user.name || USER).split(' ')[0];
   const outDir = path.join(ROOT, 'assets', 'generated');
+  const facts = profileFacts(data, stats, langs);
+  const groups = stackGroups(facts);
+  const links = profileLinks(data);
   let portrait = '';
   try { portrait = (await readFile(path.join(ROOT, 'assets', 'img', 'about-portrait.jpg'))).toString('base64'); } catch { /* no art: the card leaves the space empty */ }
   const changed = [];
@@ -749,15 +807,15 @@ async function main() {
     if (await writeIfChanged(path.join(outDir, `languages-${theme}.svg`), languagesCard(langs, t))) changed.push(`languages-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `activity-${theme}.svg`), activityCard(stats, t))) changed.push(`activity-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `heatmap-${theme}.svg`), heatmapCard(stats, t))) changed.push(`heatmap-${theme}.svg`);
-    if (await writeIfChanged(path.join(outDir, `header-${theme}.svg`), headerCard(stats, langs, t))) changed.push(`header-${theme}.svg`);
-    if (await writeIfChanged(path.join(outDir, `about-${theme}.svg`), aboutCard(t, portrait))) changed.push(`about-${theme}.svg`);
-    const icons = await fetchIcons(theme);
+    if (await writeIfChanged(path.join(outDir, `header-${theme}.svg`), headerCard(facts, stats, t))) changed.push(`header-${theme}.svg`);
+    if (await writeIfChanged(path.join(outDir, `about-${theme}.svg`), aboutCard(facts, stats, t, portrait))) changed.push(`about-${theme}.svg`);
+    const icons = await fetchIcons(groups, theme);
     // Keep the last good card if the icon service is down; write the name-only fallback only when there is none yet.
     const techFile = path.join(outDir, `tech-${theme}.svg`);
     const haveTech = await readFile(techFile).then(() => true, () => false);
-    if ((Object.keys(icons).length === STACK.length || !haveTech) && await writeIfChanged(techFile, techCard(t, icons))) changed.push(`tech-${theme}.svg`);
-    for (const [label, primary] of [['Portfolio', true], ['LinkedIn', false], ['Email', false]]) {
-      if (await writeIfChanged(path.join(outDir, `button-${slug(label)}-${theme}.svg`), buttonCard(label, t, primary))) changed.push(`button-${slug(label)}-${theme}.svg`);
+    if ((Object.keys(icons).length === groups.length || !haveTech) && await writeIfChanged(techFile, techCard(groups, t, icons))) changed.push(`tech-${theme}.svg`);
+    for (const [i, l] of links.entries()) {
+      if (await writeIfChanged(path.join(outDir, `button-${slug(l.label)}-${theme}.svg`), buttonCard(l.label, t, i === 0))) changed.push(`button-${slug(l.label)}-${theme}.svg`);
     }
     const colours = new Map(data.repos.flatMap((r) => r.languages.map((l) => [l.name, l.color])));
     if (await writeIfChanged(path.join(outDir, `recent-${theme}.svg`), recentCard(data, t, colours))) changed.push(`recent-${theme}.svg`);
@@ -771,6 +829,7 @@ async function main() {
   const before = await readFile(readmePath, 'utf8');
   let after = before;
   after = replaceSection(after, 'featured', featuredSection(data));
+  after = replaceSection(after, 'links', linksSection(links));
   // Recent repositories and activity are drawn in recent-*.svg now; the markdown lists stay
   // available (recentSection, activitySection) for a README that still has those markers.
   if (before.includes('START_SECTION:recent')) after = replaceSection(after, 'recent', recentSection(data));

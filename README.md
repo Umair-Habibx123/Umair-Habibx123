@@ -14,16 +14,19 @@
   <a href="https://umairhabib.vercel.app/?ref=github-profile">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/header-dark.svg" />
-      <img src="./assets/generated/header-light.svg" width="100%" alt="Umair Habib, Associate Software Engineer at GalvanAI in Islamabad. From the schema to the screen: multi-tenant SaaS on Next.js, FastAPI and PostgreSQL, AI features with OpenAI and Gemini, and Flutter apps on Android." />
+      <img src="./assets/generated/header-light.svg" width="100%" alt="Umair Habib: name, company, bio, location and current GitHub activity" />
     </picture>
   </a>
 </p>
 
+<!-- Buttons come from your GitHub profile: website, social accounts and public email. -->
+<!--START_SECTION:links-->
 <p align="center">
   <a href="https://umairhabib.vercel.app/?ref=github-profile"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-portfolio-dark.svg" /><img src="./assets/generated/button-portfolio-light.svg" width="200" alt="Portfolio" /></picture></a>
   <a href="https://www.linkedin.com/in/umair-habib-developer/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-linkedin-dark.svg" /><img src="./assets/generated/button-linkedin-light.svg" width="200" alt="LinkedIn" /></picture></a>
   <a href="mailto:umairhabibabc@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-email-dark.svg" /><img src="./assets/generated/button-email-light.svg" width="200" alt="Email" /></picture></a>
 </p>
+<!--END_SECTION:links-->
 
 <!-- Pin repositories on your profile to choose these. Otherwise the best public repos are picked. -->
 <!--START_SECTION:featured-->
@@ -44,14 +47,14 @@
 <p align="center">
   <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/about-dark.svg" />
-      <img src="./assets/generated/about-light.svg" width="100%" alt="About me: Associate Software Engineer at GalvanAI in Islamabad, building multi-tenant SaaS, AI products and Flutter apps" />
+      <img src="./assets/generated/about-light.svg" width="100%" alt="About me: profile details, languages and topics from my GitHub data" />
     </picture>
 </p>
 
 <p align="center">
   <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/tech-dark.svg" />
-      <img src="./assets/generated/tech-light.svg" width="100%" alt="Tech stack: Next.js, React, TypeScript, Tailwind, FastAPI, Node.js, PostgreSQL, Python, Flutter, Dart, Firebase, Docker, GitHub Actions, Terraform, AWS, Nginx" />
+      <img src="./assets/generated/tech-light.svg" width="100%" alt="Tech stack: my top languages and the tools my repositories are tagged with" />
     </picture>
 </p>
 
