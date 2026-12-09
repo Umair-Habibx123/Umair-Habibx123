@@ -111,28 +111,21 @@ rather than demos: each one has CI, versioned releases and documentation.
   </picture>
 </p>
 
-## Recently updated
+<p align="center">
+  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/recent-dark.svg" />
+      <img src="./assets/generated/recent-light.svg" width="100%" alt="Recently updated repositories and my public activity in the last 30 days" />
+    </picture>
+  </a>
+</p>
 
-<!--START_SECTION:recent-->
-- **[Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio)** — A personal portfolio website built using React, showcasing my projects, skills, and… · `JavaScript` · <sub>updated Dec 9, 2026</sub>
-- **[firestream](https://github.com/Umair-Habibx123/firestream)** — Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images… · `Dart` · <sub>updated Dec 1, 2026</sub>
-- **[attendy-sqlite](https://github.com/Umair-Habibx123/attendy-sqlite)** — Offline attendance app for Android (Flutter + SQLite): check-ins, leave and admin… · `Dart` · <sub>updated Dec 1, 2026</sub>
-- **[gemini-ai-app](https://github.com/Umair-Habibx123/gemini-ai-app)** — Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video… · `Dart` · <sub>updated Dec 1, 2026</sub>
-- **[attendy](https://github.com/Umair-Habibx123/attendy)** — Team attendance app (Flutter + Firebase): one-tap check-ins on server time… · `Dart` · <sub>updated Dec 1, 2026</sub>
-<!--END_SECTION:recent-->
-
-## Recent activity
-
-<!--START_SECTION:activity-->
-<sub>Last 30 days</sub>
-
-- Opened pull request [#4236](undefined) in [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
-- Forked [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
-- Pushed 1 commit to [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
-- Released `v2.1.0` of [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
-- Pushed 10 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 11, 2026</sub>
-- Pushed 5 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 10, 2026</sub>
-<!--END_SECTION:activity-->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake-dark.svg" />
+    <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake.svg" width="100%" />
+  </picture>
+</p>
 
 <div align="center">
 <details>
@@ -147,10 +140,6 @@ rather than demos: each one has CI, versioned releases and documentation.
 I'm open to collaboration on SaaS, AI and mobile products. The quickest way to reach me is
 [LinkedIn](https://www.linkedin.com/in/umair-habib-developer/) or [email](mailto:umairhabibabc@gmail.com),
 and the [portfolio](https://umairhabib.vercel.app/?ref=github-profile) has my projects and experience in more detail.
-
-<p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,55:EC4899,100:F59E0B&height=110&section=footer" alt="" />
-</p>
 
 <p align="center">
 <!--START_SECTION:updated-->

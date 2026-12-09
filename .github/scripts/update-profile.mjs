@@ -481,6 +481,40 @@ ${live}`;
   return frame(w, h, t, id, '', '', `<g class="in">${body}</g>`, `${r.name}: ${r.description || ''}`);
 }
 
+/** Recently updated repositories and the last 30 days of activity, side by side in one card. */
+function recentCard(data, t, colours) {
+  const w = 860, id = 'rw';
+  const repos = data.repos
+    .filter((r) => !r.isFork && !CONFIG.excludeRepos.includes(r.name))
+    .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt))
+    .slice(0, CONFIG.recentCount);
+  const acts = activityLines(data).slice(0, CONFIG.activityCount);
+  const rows = Math.max(repos.length, acts.length, 1);
+  const h = 92 + rows * 46 + 12;
+  const day = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const left = repos.map((r, i) => {
+    const y = 96 + i * 46;
+    return `<g class="in" style="animation-delay:${i * 50}ms">
+  <circle cx="33" cy="${y - 4}" r="4.5" fill="${colours.get(r.language) || t.faint}"/>
+  <text x="46" y="${y}" font-size="13.5" font-weight="600" fill="${t.text}">${esc(clip(r.name, 30))}</text>
+  <text x="412" y="${y}" font-size="11" text-anchor="end" fill="${t.faint}" class="mono">${esc(day(r.pushedAt))}</text>
+  <text x="46" y="${y + 19}" font-size="12" fill="${t.muted}">${esc(clip(r.description || r.language || '', 56))}</text>
+</g>`;
+  }).join('\n');
+  const right = acts.length ? acts.map((a, i) => {
+    const y = 96 + i * 46;
+    return `<g class="in" style="animation-delay:${120 + i * 50}ms">
+  <rect x="456" y="${y - 9}" width="6" height="6" rx="1.5" fill="${[t.g1, t.g2, t.g3][i % 3]}"/>
+  <text x="474" y="${y}" font-size="13" fill="${t.text}">${esc(clip(a.text.replace('pull request', 'PR'), 52))}</text>
+  <text x="474" y="${y + 19}" font-size="11" fill="${t.faint}" class="mono">${esc(a.day)}</text>
+</g>`;
+  }).join('\n') : `<text x="456" y="96" font-size="13" fill="${t.muted}">No public activity in the last 30 days.</text>`;
+  const heads = `<text x="28" y="66" font-size="11.5" fill="${t.faint}" class="mono">recently updated</text>
+<text x="456" y="66" font-size="11.5" fill="${t.faint}" class="mono">last 30 days</text>
+<rect x="432" y="58" width="1" height="${h - 78}" fill="${t.border}"/>`;
+  return frame(w, h, t, id, 'Recent work', '', heads + left + right, `Recently updated: ${repos.map((r) => r.name).join(', ')}`);
+}
+
 /* ---------------- README sections ---------------- */
 
 const html = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -521,7 +555,17 @@ function recentSection(data) {
   return list.map((r) => `- **[${md(r.name)}](${r.url})**${r.description ? ` — ${md(clip(r.description, 90))}` : ''}${r.language ? ` · \`${r.language}\`` : ''} · <sub>updated ${shortDate(r.pushedAt)}</sub>`).join('\n');
 }
 
+function activityLines(data) {
+  return activityItems(data).map((l) => ({ text: l.text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`/g, ''), day: l.day }));
+}
+
 function activitySection(data) {
+  const top = activityItems(data).slice(0, CONFIG.activityCount);
+  if (!top.length) return '_No public activity in the last 30 days._';
+  return `<sub>Last 30 days</sub>\n\n${top.map((l) => `- ${l.text} <sub>· ${l.day}</sub>`).join('\n')}`;
+}
+
+function activityItems(data) {
   const link = (repo) => `[${md(repo.split('/')[1] || repo)}](https://github.com/${repo})`;
   const lines = [];
   for (const e of data.events) {
@@ -561,9 +605,7 @@ function activitySection(data) {
     else if (w.kind === 'pr') text = `Opened pull request [#${w.number}](${w.url}) in ${link(w.repo)}`;
     if (text && !seen.has(text)) { seen.add(text); lines.push({ text, day: shortDate(w.date), sortKey: w.date }); }
   }
-  const top = lines.slice(0, CONFIG.activityCount);
-  if (!top.length) return '_No public activity in the last 30 days._';
-  return `<sub>Last 30 days</sub>\n\n${top.map((l) => `- ${l.text} <sub>· ${l.day}</sub>`).join('\n')}`;
+  return lines;
 }
 
 /* ---------------- Writing ---------------- */
@@ -601,6 +643,7 @@ async function main() {
     if (await writeIfChanged(path.join(outDir, `heatmap-${theme}.svg`), heatmapCard(stats, t))) changed.push(`heatmap-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `header-${theme}.svg`), headerCard(stats, langs, t))) changed.push(`header-${theme}.svg`);
     const colours = new Map(data.repos.flatMap((r) => r.languages.map((l) => [l.name, l.color])));
+    if (await writeIfChanged(path.join(outDir, `recent-${theme}.svg`), recentCard(data, t, colours))) changed.push(`recent-${theme}.svg`);
     for (const r of chooseFeatured(data)) {
       const file = path.join(outDir, 'projects', `${slug(r.name)}-${theme}.svg`);
       if (await writeIfChanged(file, projectCard(r, t, colours.get(r.language)))) changed.push(`projects/${slug(r.name)}-${theme}.svg`);
@@ -611,8 +654,10 @@ async function main() {
   const before = await readFile(readmePath, 'utf8');
   let after = before;
   after = replaceSection(after, 'featured', featuredSection(data));
-  after = replaceSection(after, 'recent', recentSection(data));
-  after = replaceSection(after, 'activity', activitySection(data));
+  // Recent repositories and activity are drawn in recent-*.svg now; the markdown lists stay
+  // available (recentSection, activitySection) for a README that still has those markers.
+  if (before.includes('START_SECTION:recent')) after = replaceSection(after, 'recent', recentSection(data));
+  if (before.includes('START_SECTION:activity')) after = replaceSection(after, 'activity', activitySection(data));
   const strip = (s) => s.replace(/<!--START_SECTION:updated-->[\s\S]*?<!--END_SECTION:updated-->/, '');
   if (strip(after) !== strip(before) || changed.length) {
     const stamp = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
