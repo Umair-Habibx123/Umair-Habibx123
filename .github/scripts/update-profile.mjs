@@ -234,9 +234,7 @@ function frame(w, h, t, id, title, note, body, label) {
 <style>
   text { font-family: ${FONT}; }
   .mono { font-family: ${MONO}; }
-  .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards; }
-  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; } }
+  /* No entrance animation: a browser does not run it for images below the fold, which left cards blank. */
 </style>
 <g clip-path="url(#${id}-c)">
   <rect width="${w}" height="${h}" fill="${t.bg}"/>
@@ -357,35 +355,61 @@ ${ticks}`;
   return frame(w, h, t, id, 'Contribution activity', '52 weeks', body, `Contribution activity: ${num(stats.lastYear)} contributions in the last 12 months, busiest week ${weeks[peakI].count}`);
 }
 
-/** A year of days as a calendar grid, coloured on the violet -> pink -> amber ramp. */
+/**
+ * A year of days as a calendar grid on the violet -> pink -> amber ramp, with a snake that
+ * winds through every column and eats the coloured days, then the grid fills back in.
+ * Pure SVG animation (SMIL), so it plays inside GitHub's <img>.
+ */
 function heatmapCard(stats, t) {
   const days = stats.days.slice(-364);
-  const w = 860, id = 'hm', cell = 12, gap = 3, x0 = 52, y0 = 74;
+  const w = 860, id = 'hm', cell = 12, gap = 3, x0 = 52, y0 = 74, pitch = cell + gap;
   const first = days.length ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
   const nonZero = days.map((d) => d.count).filter(Boolean).sort((a, b) => a - b);
   const q = (f) => nonZero.length ? nonZero[Math.min(nonZero.length - 1, Math.floor(f * nonZero.length))] : 1;
   const cuts = [q(0.25), q(0.5), q(0.8)];
   const level = (c) => (c === 0 ? 0 : c <= cuts[0] ? 1 : c <= cuts[1] ? 2 : c <= cuts[2] ? 3 : 4);
+  const cols = Math.ceil((days.length + first) / 7);
+
+  // The snake's route: down the first column, up the next, and so on (every step is one cell).
+  const route = [];
+  for (let c = 0; c < cols; c += 1) for (let k = 0; k < 7; k += 1) route.push([c, c % 2 === 0 ? k : 6 - k]);
+  const stepOf = new Map(route.map(([c, r], i) => [`${c},${r}`, i]));
+  const speed = 0.085;                       // seconds per cell
+  const run = route.length * speed;
+  const T = +(run + 3).toFixed(2);           // 3 s pause with the full grid before it starts again
+  const at = (i) => +((i * speed) / T).toFixed(4);
+
   let lastMonth = '';
   const labels = [];
   const rects = days.map((d, i) => {
     const k = i + first, col = Math.floor(k / 7), row = k % 7;
-    const x = x0 + col * (cell + gap), y = y0 + row * (cell + gap);
+    const x = x0 + col * pitch, y = y0 + row * pitch;
     const m = month(d.date);
     if (row === 0 && m !== lastMonth) { labels.push(`<text x="${x}" y="${y0 - 10}" font-size="10.5" fill="${t.faint}" class="mono">${m}</text>`); lastMonth = m; }
-    return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${t.heat[level(d.count)]}"><title>${d.date}: ${d.count}</title></rect>`;
+    const lv = level(d.count), fill = t.heat[lv];
+    const eat = lv ? `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${fill};${t.heat[0]};${fill}" keyTimes="0;${at(stepOf.get(`${col},${row}`) + 1)};0.995"/>` : '';
+    return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"><title>${d.date}: ${d.count}</title>${eat}</rect>`;
   }).join('');
-  const dayNames = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, n]) => `<text x="${x0 - 10}" y="${y0 + r * (cell + gap) + 10}" font-size="10" text-anchor="end" fill="${t.faint}" class="mono">${n}</text>`).join('');
-  const h = y0 + 7 * (cell + gap) + 44;
+
+  const path = route.map(([c, r], i) => `${i ? 'L' : 'M'}${x0 + c * pitch},${y0 + r * pitch}`).join(' ');
+  const body = [t.g2, t.g2, t.g1, t.g1, t.g1].map((c, k) => {
+    const delay = +(k * speed).toFixed(3);
+    return `<rect width="${cell}" height="${cell}" rx="${k ? 3 : 4}" fill="${c}" opacity="0">
+  <set attributeName="opacity" to="${(1 - k * 0.14).toFixed(2)}" begin="${delay}s"/>
+  <animateMotion path="${path}" dur="${T}s" begin="${delay}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;${(run / T).toFixed(4)};1" calcMode="linear"/>
+</rect>`;
+  }).reverse().join('\n');
+
+  const dayNames = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, n]) => `<text x="${x0 - 10}" y="${y0 + r * pitch + 10}" font-size="10" text-anchor="end" fill="${t.faint}" class="mono">${n}</text>`).join('');
+  const h = y0 + 7 * pitch + 44;
   const legendY = h - 24;
   const legend = `<text x="${w - 150}" y="${legendY + 10}" font-size="10.5" text-anchor="end" fill="${t.faint}" class="mono">less</text>`
-    + t.heat.map((c, i) => `<rect x="${w - 142 + i * (cell + gap)}" y="${legendY}" width="${cell}" height="${cell}" rx="3" fill="${c}"/>`).join('')
-    + `<text x="${w - 142 + 5 * (cell + gap) + 4}" y="${legendY + 10}" font-size="10.5" fill="${t.faint}" class="mono">more</text>`;
+    + t.heat.map((c, i) => `<rect x="${w - 142 + i * pitch}" y="${legendY}" width="${cell}" height="${cell}" rx="3" fill="${c}"/>`).join('')
+    + `<text x="${w - 142 + 5 * pitch + 4}" y="${legendY + 10}" font-size="10.5" fill="${t.faint}" class="mono">more</text>`;
   const streak = `<text x="${x0}" y="${legendY + 10}" font-size="11.5" fill="${t.muted}">Longest streak <tspan fill="${t.text}" font-weight="600">${num(stats.longest)} days</tspan> · current <tspan fill="${t.text}" font-weight="600">${num(stats.current)}</tspan></text>`;
-  return frame(w, h, t, id, 'A year of contributions', `${num(stats.activeDays)} active days`, `<g class="in">${labels.join('')}${dayNames}${rects}</g>${streak}${legend}`,
+  return frame(w, h, t, id, 'A year of contributions', `${num(stats.activeDays)} active days`, `${labels.join('')}${dayNames}${rects}${body}${streak}${legend}`,
     `Contribution calendar: ${num(stats.lastYear)} contributions on ${num(stats.activeDays)} days in the last year`);
 }
-
 
 /* ---------------- Header and project cards ---------------- */
 
@@ -453,6 +477,88 @@ ${nowRows}
 <g class="in" style="animation-delay:160ms">${chips(P.stack, 40, 258, t)}</g>`;
   // frame() draws a title; the header has none, so pass an empty one
   return frame(w, h, t, id, '', '', body, `${P.name}, ${P.role}. ${P.line}. ${P.about.join(' ')}`);
+}
+
+/** "About me" as a styled code block, a short paragraph and the manga art still. */
+function aboutCard(t, portrait) {
+  const w = 860, h = 378, id = 'ab';
+  const fields = [
+    ['role', '"Associate Software Engineer @ GalvanAI"'],
+    ['based', '"Islamabad, Pakistan"'],
+    ['education', '"BS Software Engineering, NUML (2021–2025)"'],
+    ['builds', '["Multi-tenant SaaS", "AI products", "Flutter apps"]'],
+    ['web', '["Next.js", "React", "TypeScript", "Tailwind CSS"]'],
+    ['backend', '["FastAPI", "Node.js", "PostgreSQL", "Stripe"]'],
+    ['mobile', '["Flutter", "Dart", "Firebase"]'],
+    ['shipping', '["Docker", "GitHub Actions", "Terraform", "AWS"]'],
+  ];
+  // strings in pink, keys muted, punctuation faint
+  const value = (v) => esc(v).replace(/(&quot;[^&]*?&quot;)/g, `<tspan fill="${t.g2}">$1</tspan>`);
+  const code = [`<tspan fill="${t.g1}">const</tspan> <tspan fill="${t.text}">umair</tspan> <tspan fill="${t.faint}">= {</tspan>`,
+    ...fields.map(([k, v]) => `  <tspan fill="${t.muted}">${k}:</tspan>${' '.repeat(11 - k.length)}${value(v)}<tspan fill="${t.faint}">,</tspan>`),
+    `<tspan fill="${t.faint}">};</tspan>`];
+  const lines = code.map((l, i) => `<text x="52" y="${92 + i * 20}" font-size="12" fill="${t.muted}" class="mono" xml:space="preserve">${l}</text>`).join('\n');
+  const para = ['At GalvanAI I lead the company\'s SaaS base template (auth with MFA and passkeys, roles,',
+    'organizations, Stripe billing) and build AI products for clients. Outside work I ship complete apps:',
+    'each one has CI, versioned releases and documentation.'];
+  const img = portrait ? `<clipPath id="${id}-pc"><rect x="604" y="64" width="228" height="228" rx="10"/></clipPath>
+<image href="data:image/jpeg;base64,${portrait}" x="604" y="40" width="228" height="284" clip-path="url(#${id}-pc)" preserveAspectRatio="xMidYMid slice"/>
+<rect x="604" y="64" width="228" height="228" rx="10" fill="none" stroke="${t.border}"/>` : '';
+  const body = `<rect x="28" y="64" width="556" height="228" rx="10" fill="${t.panel}" stroke="${t.border}"/>
+<g class="in">${lines}</g>
+${img}
+${para.map((l, i) => `<text x="28" y="${318 + i * 18}" font-size="12.5" fill="${t.muted}">${esc(l)}</text>`).join('\n')}`;
+  return frame(w, h, t, id, 'About me', 'umair.ts', body, 'About me: Associate Software Engineer at GalvanAI in Islamabad. Builds multi-tenant SaaS, AI products and Flutter apps.');
+}
+
+// Tech stack groups; icons come from skillicons.dev and are embedded, so the card has no outside requests.
+const STACK = [
+  ['Web', ['nextjs', 'react', 'ts', 'tailwind']],
+  ['Backend', ['fastapi', 'nodejs', 'postgres', 'python']],
+  ['Mobile', ['flutter', 'dart', 'firebase', 'androidstudio']],
+  ['Shipping', ['docker', 'githubactions', 'terraform', 'aws', 'nginx']],
+];
+
+async function fetchIcons(theme) {
+  const out = {};
+  for (const [, ids] of STACK) {
+    try {
+      const res = await fetch(`https://skillicons.dev/icons?i=${ids.join(',')}&theme=${theme}`);
+      if (res.ok) out[ids.join(',')] = Buffer.from(await res.text()).toString('base64');
+    } catch { /* offline: the card falls back to names */ }
+  }
+  return out;
+}
+
+function techCard(t, icons) {
+  const w = 860, h = 236, id = 'tc', size = 40;
+  const colW = (w - 56) / 2;
+  const groups = STACK.map(([name, ids], i) => {
+    const x = 28 + (i % 2) * colW, y = 72 + Math.floor(i / 2) * 76;
+    const svg = icons[ids.join(',')];
+    const iw = (size * (ids.length * 300 - 44)) / 256;
+    const art = svg ? `<image href="data:image/svg+xml;base64,${svg}" x="${x + 96}" y="${y}" width="${iw.toFixed(1)}" height="${size}"/>`
+      : `<text x="${x + 96}" y="${y + 25}" font-size="12.5" fill="${t.muted}" class="mono">${esc(ids.join(' · '))}</text>`;
+    return `<g class="in" style="animation-delay:${i * 60}ms">
+  <text x="${x}" y="${y + 25}" font-size="13" fill="${t.text}" font-weight="600">${esc(name)}</text>
+  ${art}
+</g>`;
+  }).join('\n');
+  return frame(w, h, t, id, 'Tech stack', 'daily tools', `<rect x="${28 + colW - 14}" y="70" width="1" height="140" fill="${t.border}"/>${groups}`,
+    `Tech stack: ${STACK.map(([n, ids]) => `${n}: ${ids.join(', ')}`).join('; ')}`);
+}
+
+/** A small link button (the README wraps it in a link). */
+function buttonCard(label, t, primary) {
+  const w = 200, h = 48, id = `b${slug(label)}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
+<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.g1}"/><stop offset=".55" stop-color="${t.g2}"/><stop offset="1" stop-color="${t.g3}"/></linearGradient></defs>
+<style>text { font-family: ${FONT}; }</style>
+<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="${primary ? `url(#${id}-g)` : t.bg}" stroke="${primary ? 'none' : t.border}"/>
+<text x="${w / 2 - 8}" y="${h / 2 + 5}" font-size="14" font-weight="600" text-anchor="middle" fill="${primary ? '#ffffff' : t.text}">${esc(label)}</text>
+<text x="${w / 2 + textW(label, 14) / 2 + 4}" y="${h / 2 + 5}" font-size="14" fill="${primary ? '#ffffff' : t.muted}">→</text>
+</svg>
+`;
 }
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -635,6 +741,8 @@ async function main() {
   const langs = computeLanguages(data);
   const name = (data.user.name || USER).split(' ')[0];
   const outDir = path.join(ROOT, 'assets', 'generated');
+  let portrait = '';
+  try { portrait = (await readFile(path.join(ROOT, 'assets', 'img', 'about-portrait.jpg'))).toString('base64'); } catch { /* no art: the card leaves the space empty */ }
   const changed = [];
   for (const [theme, t] of Object.entries(THEMES)) {
     if (await writeIfChanged(path.join(outDir, `overview-${theme}.svg`), overviewCard(stats, name, t))) changed.push(`overview-${theme}.svg`);
@@ -642,6 +750,15 @@ async function main() {
     if (await writeIfChanged(path.join(outDir, `activity-${theme}.svg`), activityCard(stats, t))) changed.push(`activity-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `heatmap-${theme}.svg`), heatmapCard(stats, t))) changed.push(`heatmap-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `header-${theme}.svg`), headerCard(stats, langs, t))) changed.push(`header-${theme}.svg`);
+    if (await writeIfChanged(path.join(outDir, `about-${theme}.svg`), aboutCard(t, portrait))) changed.push(`about-${theme}.svg`);
+    const icons = await fetchIcons(theme);
+    // Keep the last good card if the icon service is down; write the name-only fallback only when there is none yet.
+    const techFile = path.join(outDir, `tech-${theme}.svg`);
+    const haveTech = await readFile(techFile).then(() => true, () => false);
+    if ((Object.keys(icons).length === STACK.length || !haveTech) && await writeIfChanged(techFile, techCard(t, icons))) changed.push(`tech-${theme}.svg`);
+    for (const [label, primary] of [['Portfolio', true], ['LinkedIn', false], ['Email', false]]) {
+      if (await writeIfChanged(path.join(outDir, `button-${slug(label)}-${theme}.svg`), buttonCard(label, t, primary))) changed.push(`button-${slug(label)}-${theme}.svg`);
+    }
     const colours = new Map(data.repos.flatMap((r) => r.languages.map((l) => [l.name, l.color])));
     if (await writeIfChanged(path.join(outDir, `recent-${theme}.svg`), recentCard(data, t, colours))) changed.push(`recent-${theme}.svg`);
     for (const r of chooseFeatured(data)) {

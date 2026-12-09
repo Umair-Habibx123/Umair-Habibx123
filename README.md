@@ -20,13 +20,10 @@
 </p>
 
 <p align="center">
-  <a href="https://umairhabib.vercel.app/?ref=github-profile"><b>Portfolio</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/umair-habib-developer/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
-  <a href="mailto:umairhabibabc@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated"><b>All repositories</b></a>
+  <a href="https://umairhabib.vercel.app/?ref=github-profile"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-portfolio-dark.svg" /><img src="./assets/generated/button-portfolio-light.svg" width="200" alt="Portfolio" /></picture></a>
+  <a href="https://www.linkedin.com/in/umair-habib-developer/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-linkedin-dark.svg" /><img src="./assets/generated/button-linkedin-light.svg" width="200" alt="LinkedIn" /></picture></a>
+  <a href="mailto:umairhabibabc@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-email-dark.svg" /><img src="./assets/generated/button-email-light.svg" width="200" alt="Email" /></picture></a>
 </p>
-
-## Featured projects
 
 <!-- Pin repositories on your profile to choose these. Otherwise the best public repos are picked. -->
 <!--START_SECTION:featured-->
@@ -44,47 +41,19 @@
 </p>
 <!--END_SECTION:featured-->
 
-## About me
-
-<table>
-<tr>
-<td width="62%" valign="top">
-
-```typescript
-const umair = {
-  role:      "Associate Software Engineer @ GalvanAI",
-  based:     "Islamabad, Pakistan",
-  education: "BS Software Engineering, NUML (2021–2025)",
-  builds:    ["Multi-tenant SaaS", "AI products", "Flutter apps"],
-  web:       ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  backend:   ["FastAPI", "Node.js", "PostgreSQL", "Stripe"],
-  mobile:    ["Flutter", "Dart", "Firebase"],
-  shipping:  ["Docker", "GitHub Actions", "Terraform", "AWS"],
-};
-```
-
-</td>
-<td width="38%" valign="top" align="center">
-
-<img width="92%" src="./assets/img/uruma-shun.gif" alt="Manga art accent" />
-
-</td>
-</tr>
-</table>
-
-At GalvanAI I lead the company's SaaS base template (auth with MFA and passkeys, roles and permissions,
-organizations, Stripe billing) and build AI products for clients. Outside work I ship complete apps
-rather than demos: each one has CI, versioned releases and documentation.
-
-## Tech stack
-
-<p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,fastapi,nodejs,postgres,flutter&theme=dark&perline=8" alt="Next.js, React, TypeScript, Tailwind CSS, FastAPI, Node.js, PostgreSQL, Flutter" />
-  <br/>
-  <img src="https://skillicons.dev/icons?i=dart,firebase,python,docker,githubactions,terraform,aws,nginx&theme=dark&perline=8" alt="Dart, Firebase, Python, Docker, GitHub Actions, Terraform, AWS, Nginx" />
+<p align="center">
+  <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/about-dark.svg" />
+      <img src="./assets/generated/about-light.svg" width="100%" alt="About me: Associate Software Engineer at GalvanAI in Islamabad, building multi-tenant SaaS, AI products and Flutter apps" />
+    </picture>
 </p>
 
-## On GitHub
+<p align="center">
+  <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/tech-dark.svg" />
+      <img src="./assets/generated/tech-light.svg" width="100%" alt="Tech stack: Next.js, React, TypeScript, Tailwind, FastAPI, Node.js, PostgreSQL, Python, Flutter, Dart, Firebase, Docker, GitHub Actions, Terraform, AWS, Nginx" />
+    </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -120,13 +89,6 @@ rather than demos: each one has CI, versioned releases and documentation.
   </a>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake-dark.svg" />
-    <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake.svg" width="100%" />
-  </picture>
-</p>
-
 <div align="center">
 <details>
   <summary><b>Peek at my workspace</b></summary>
@@ -134,12 +96,6 @@ rather than demos: each one has CI, versioned releases and documentation.
   <img src="./assets/gifs/hu-tao-scary-genshin-impact-moewalls-com.gif" width="100%" alt="Animated workspace scene" loading="lazy" />
 </details>
 </div>
-
-## Get in touch
-
-I'm open to collaboration on SaaS, AI and mobile products. The quickest way to reach me is
-[LinkedIn](https://www.linkedin.com/in/umair-habib-developer/) or [email](mailto:umairhabibabc@gmail.com),
-and the [portfolio](https://umairhabib.vercel.app/?ref=github-profile) has my projects and experience in more detail.
 
 <p align="center">
 <!--START_SECTION:updated-->
