@@ -243,7 +243,7 @@ function frame(w, h, t, id, title, note, body, label) {
   <rect width="${w}" height="2" fill="url(#${id}-g)"/>
 </g>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="14" fill="none" stroke="${t.border}"/>
-<text x="28" y="42" font-size="15" font-weight="600" fill="${t.text}">${esc(title)}</text>
+${title ? `<text x="28" y="42" font-size="15" font-weight="600" fill="${t.text}">${esc(title)}</text>` : ''}
 ${note ? `<text x="${w - 28}" y="42" font-size="12" text-anchor="end" fill="${t.muted}" class="mono">${esc(note)}</text>` : ''}
 ${body}
 </svg>
@@ -256,7 +256,7 @@ function overviewCard(stats, name, t) {
   const hero = `<g class="in">
   <text x="28" y="112" font-size="46" font-weight="700" fill="url(#${id}-g)" letter-spacing="-1">${esc(num(stats.lastYear))}</text>
   <text x="28" y="140" font-size="13" fill="${t.muted}">contributions in the last 12 months</text>
-  <text x="28" y="168" font-size="12" fill="${t.faint}" class="mono">${esc(num(stats.allTime))} all time · ${esc(num(stats.activeDays))} active days this year</text>
+  <text x="28" y="168" font-size="11.5" fill="${t.faint}" class="mono">${esc(num(stats.allTime))} all time · ${esc(num(stats.activeDays))} active days</text>
 </g>`;
   const tiles = [
     ['Current streak', `${num(stats.current)} ${stats.current === 1 ? 'day' : 'days'}`],
@@ -266,7 +266,7 @@ function overviewCard(stats, name, t) {
     ['Public repos', num(stats.repos)],
     ['Stars earned', num(stats.stars)],
   ];
-  const x0 = 330, colW = (w - 28 - x0) / 3;
+  const x0 = 350, colW = (w - 28 - x0) / 3;
   const cells = tiles.map(([label, value], i) => {
     const x = x0 + (i % 3) * colW, y = i < 3 ? 86 : 150;
     return `<g class="in" style="animation-delay:${80 + i * 50}ms">
@@ -335,12 +335,12 @@ function activityCard(stats, t) {
   const grid = [0.5, 1].map((f) => {
     const y = bottom - (bottom - top) * f;
     return `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="${t.grid}" stroke-dasharray="2 4"/>
-<text x="${right}" y="${y - 6}" font-size="10.5" text-anchor="end" fill="${t.faint}" class="mono">${num(Math.round(max * f))}</text>`;
+<text x="${left}" y="${y - 6}" font-size="10.5" fill="${t.faint}" class="mono">${num(Math.round(max * f))}</text>`;
   }).join('\n');
   const peakI = weeks.reduce((b, wk, i) => (wk.count > weeks[b].count ? i : b), 0);
   const [px, py] = pts[peakI];
   const peak = weeks[peakI].count ? `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${t.bg}" stroke="${t.g2}" stroke-width="2"/>
-<text x="${Math.min(Math.max(px, left + 40), right - 40).toFixed(1)}" y="${Math.max(88, py - 12).toFixed(1)}" font-size="11" text-anchor="middle" fill="${t.text}" class="mono">${num(weeks[peakI].count)} · wk of ${esc(month(weeks[peakI].start))}</text>` : '';
+<text x="${Math.min(Math.max(px, left + 70), right - 56).toFixed(1)}" y="${Math.max(88, py - 12).toFixed(1)}" font-size="11" text-anchor="middle" fill="${t.text}" class="mono">${num(weeks[peakI].count)} · wk of ${esc(month(weeks[peakI].start))}</text>` : '';
   const quarter = Math.floor(weeks.length / 4);
   const ticks = [0, quarter, quarter * 2, quarter * 3].map((i) => `<text x="${(left + i * step).toFixed(1)}" y="${bottom + 20}" font-size="10.5" fill="${t.faint}" class="mono">${esc(month(weeks[i].start))}</text>`).join('')
     + `<text x="${right}" y="${bottom + 20}" font-size="10.5" text-anchor="end" fill="${t.faint}" class="mono">now</text>`;
@@ -386,6 +386,101 @@ function heatmapCard(stats, t) {
     `Contribution calendar: ${num(stats.lastYear)} contributions on ${num(stats.activeDays)} days in the last year`);
 }
 
+
+/* ---------------- Header and project cards ---------------- */
+
+// Hand-written facts for the header. Edit these when your role or focus changes.
+const PROFILE = {
+  name: 'Umair Habib',
+  role: 'Associate Software Engineer at GalvanAI',
+  place: 'Islamabad, Pakistan',
+  line: 'From the schema to the screen',
+  about: ['Multi-tenant SaaS on Next.js, FastAPI and PostgreSQL,', 'AI features with OpenAI and Gemini, and Flutter apps on Android.'],
+  stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Flutter', 'OpenAI', 'Docker'],
+  now: [['Building', 'a SaaS template: auth, roles, billing'], ['Shipping', 'AI products for GalvanAI clients'], ['Open to', 'collaboration on SaaS, AI and mobile']],
+};
+
+/** Rough text width for the card fonts, so chips and wrapped lines fit without measuring. */
+const textW = (s, size, mono = false) => [...String(s)].length * size * (mono ? 0.61 : 0.56);
+
+function wrap(text, maxChars, maxLines) {
+  const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    if ((cur + ' ' + w).trim().length > maxChars) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
+    if (lines.length === maxLines) break;
+  }
+  if (lines.length < maxLines && cur) lines.push(cur);
+  const used = lines.join(' ').length;
+  if (used < String(text).replace(/\s+/g, ' ').trim().length && lines.length) lines[lines.length - 1] = lines[lines.length - 1].replace(/[\s,.;:-]*$/, '') + '…';
+  return lines.filter(Boolean);
+}
+
+function chips(list, x, y, t, mono = true) {
+  let cx = x;
+  return list.map((c) => {
+    const w = textW(c, 11.5, mono) + 20;
+    const g = `<g><rect x="${cx.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="24" rx="12" fill="${t.panel}" stroke="${t.border}"/>
+<text x="${(cx + w / 2).toFixed(1)}" y="${y + 16}" font-size="11.5" text-anchor="middle" fill="${t.muted}"${mono ? ' class="mono"' : ''}>${esc(c)}</text></g>`;
+    cx += w + 8;
+    return g;
+  }).join('\n');
+}
+
+function headerCard(stats, langs, t) {
+  const w = 860, h = 306, id = 'hd', P = PROFILE;
+  const dots = [];
+  for (let gx = 0; gx < 14; gx += 1) for (let gy = 0; gy < 10; gy += 1) dots.push(`<circle cx="${560 + gx * 22}" cy="${24 + gy * 22}" r="1" fill="${t.border}"/>`);
+  const nowRows = P.now.map(([k, v], i) => `<g class="in" style="animation-delay:${200 + i * 70}ms">
+  <rect x="566" y="${112 + i * 52}" width="8" height="8" rx="2" fill="${[t.g1, t.g2, t.g3][i % 3]}"/>
+  <text x="586" y="${121 + i * 52}" font-size="11" fill="${t.faint}" class="mono">${esc(k.toLowerCase())}</text>
+  <text x="586" y="${140 + i * 52}" font-size="13" fill="${t.text}">${esc(v)}</text>
+</g>`).join('\n');
+  const body = `<g opacity=".55">${dots.join('')}</g>
+<rect x="544" y="88" width="288" height="176" rx="12" fill="${t.panel}" stroke="${t.border}"/>
+<text x="566" y="80" font-size="11" fill="${t.faint}" class="mono">now</text>
+${nowRows}
+<g class="in">
+  <text x="40" y="70" font-size="12.5" fill="${t.muted}" class="mono">${esc(P.place)}</text>
+  <text x="40" y="122" font-size="44" font-weight="700" fill="${t.text}" letter-spacing="-1.2">${esc(P.name)}</text>
+  <text x="40" y="152" font-size="15" fill="${t.muted}">${esc(P.role)}</text>
+</g>
+<g class="in" style="animation-delay:100ms">
+  <text x="40" y="196" font-size="20" font-weight="600" fill="url(#${id}-g)">${esc(P.line)}</text>
+  ${P.about.map((l, i) => `<text x="40" y="${222 + i * 19}" font-size="13" fill="${t.muted}">${esc(l)}</text>`).join('\n  ')}
+</g>
+<g class="in" style="animation-delay:160ms">${chips(P.stack, 40, 258, t)}</g>`;
+  // frame() draws a title; the header has none, so pass an empty one
+  return frame(w, h, t, id, '', '', body, `${P.name}, ${P.role}. ${P.line}. ${P.about.join(' ')}`);
+}
+
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function projectCard(r, t, langColor) {
+  const w = 420, h = 196, id = `p${slug(r.name).slice(0, 12)}`;
+  const desc = wrap(r.description || 'No description yet.', 54, 3);
+  const meta = [];
+  let mx = 28;
+  if (r.language) {
+    meta.push(`<circle cx="${mx + 5}" cy="${h - 31}" r="5" fill="${langColor || t.muted}"/><text x="${mx + 16}" y="${h - 27}" font-size="12" fill="${t.muted}">${esc(r.language)}</text>`);
+    mx += 16 + textW(r.language, 12) + 18;
+  }
+  if (r.stars) {
+    meta.push(`<text x="${mx}" y="${h - 27}" font-size="12" fill="${t.muted}" class="mono">${r.stars} ${r.stars === 1 ? 'star' : 'stars'}</text>`);
+    mx += textW(`${r.stars} stars`, 12, true) + 18;
+  }
+  const live = r.homepage ? `<g><rect x="${w - 28 - 78}" y="${h - 44}" width="78" height="24" rx="12" fill="none" stroke="url(#${id}-g)"/>
+<text x="${w - 28 - 39}" y="${h - 28}" font-size="11.5" text-anchor="middle" fill="${t.text}">Live demo</text></g>` : '';
+  const topics = r.topics.slice(0, 3).map((x) => `#${x}`).join('  ');
+  const body = `<text x="28" y="44" font-size="16.5" font-weight="600" fill="${t.text}">${esc(r.name)}</text>
+${topics ? `<text x="28" y="66" font-size="11" fill="${t.faint}" class="mono">${esc(topics)}</text>` : ''}
+${desc.map((l, i) => `<text x="28" y="${96 + i * 20}" font-size="13" fill="${t.muted}">${esc(l)}</text>`).join('\n')}
+${meta.join('\n')}
+${live}`;
+  return frame(w, h, t, id, '', '', `<g class="in">${body}</g>`, `${r.name}: ${r.description || ''}`);
+}
+
 /* ---------------- README sections ---------------- */
 
 const html = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -411,20 +506,10 @@ function chooseFeatured(data) {
 function featuredSection(data) {
   const list = chooseFeatured(data);
   if (!list.length) return '_Projects will appear here soon._';
-  const cell = (r) => {
-    const meta = [r.language ? `<code>${html(r.language)}</code>` : '', r.stars ? `${r.stars} ${r.stars === 1 ? 'star' : 'stars'}` : '', r.homepage ? `<a href="${html(r.homepage)}">Live demo</a>` : '']
-      .filter(Boolean).join(' &nbsp;·&nbsp; ');
-    const topics = r.topics.slice(0, 4).map((t) => `<code>#${html(t)}</code>`).join(' ');
-    return `<td width="50%" valign="top">
-<h3><a href="${html(r.url)}">${html(r.name)}</a></h3>
-<p>${html(clip(r.description, 150)) || 'No description yet.'}</p>
-<p>${meta}</p>
-${topics ? `<p><sub>${topics}</sub></p>` : ''}
-</td>`;
-  };
+  const card = (r) => `<a href="${html(r.url)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/projects/${slug(r.name)}-dark.svg" /><img src="./assets/generated/projects/${slug(r.name)}-light.svg" width="49%" alt="${html(r.name)}: ${html(clip(r.description, 120))}" /></picture></a>`;
   const rows = [];
-  for (let i = 0; i < list.length; i += 2) rows.push(`<tr>\n${cell(list[i])}\n${list[i + 1] ? cell(list[i + 1]) : '<td width="50%"></td>'}\n</tr>`);
-  return `<table>\n${rows.join('\n')}\n</table>`;
+  for (let i = 0; i < list.length; i += 2) rows.push(`<p align="center">\n  ${card(list[i])}\n  ${list[i + 1] ? card(list[i + 1]) : ''}\n</p>`);
+  return rows.join('\n');
 }
 
 function recentSection(data) {
@@ -514,6 +599,12 @@ async function main() {
     if (await writeIfChanged(path.join(outDir, `languages-${theme}.svg`), languagesCard(langs, t))) changed.push(`languages-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `activity-${theme}.svg`), activityCard(stats, t))) changed.push(`activity-${theme}.svg`);
     if (await writeIfChanged(path.join(outDir, `heatmap-${theme}.svg`), heatmapCard(stats, t))) changed.push(`heatmap-${theme}.svg`);
+    if (await writeIfChanged(path.join(outDir, `header-${theme}.svg`), headerCard(stats, langs, t))) changed.push(`header-${theme}.svg`);
+    const colours = new Map(data.repos.flatMap((r) => r.languages.map((l) => [l.name, l.color])));
+    for (const r of chooseFeatured(data)) {
+      const file = path.join(outDir, 'projects', `${slug(r.name)}-${theme}.svg`);
+      if (await writeIfChanged(file, projectCard(r, t, colours.get(r.language)))) changed.push(`projects/${slug(r.name)}-${theme}.svg`);
+    }
   }
 
   const readmePath = path.join(ROOT, 'README.md');

@@ -10,30 +10,21 @@
   <img src="./assets/img/banner.png" width="100%" alt="Umair Habib, lofi coding banner" />
 </p>
 
-<h1 align="center">Umair Habib</h1>
-
-<p align="center">
-  <b>Associate Software Engineer at GalvanAI</b> · Islamabad, Pakistan
-</p>
-
-<p align="center">
-  I take products from the database schema to production: multi-tenant SaaS on Next.js, FastAPI and PostgreSQL,<br/>
-  AI features with OpenAI and Gemini, and Flutter apps released on Android.
-</p>
-
 <p align="center">
   <a href="https://umairhabib.vercel.app/?ref=github-profile">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3200&pause=1200&color=EC4899&center=true&vCenter=true&width=640&height=36&lines=From+the+schema+to+the+screen;Next.js+%C2%B7+FastAPI+%C2%B7+PostgreSQL+%C2%B7+Flutter;Auth%2C+roles%2C+billing+and+AI+features%2C+shipped" alt="From the schema to the screen. Next.js, FastAPI, PostgreSQL and Flutter." />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/header-dark.svg" />
+      <img src="./assets/generated/header-light.svg" width="100%" alt="Umair Habib, Associate Software Engineer at GalvanAI in Islamabad. From the schema to the screen: multi-tenant SaaS on Next.js, FastAPI and PostgreSQL, AI features with OpenAI and Gemini, and Flutter apps on Android." />
+    </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://umairhabib.vercel.app/?ref=github-profile"><img src="https://img.shields.io/badge/Portfolio-umairhabib.vercel.app-8B5CF6?style=flat-square&labelColor=141414" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/umair-habib-developer/"><img src="https://img.shields.io/badge/LinkedIn-umair--habib--developer-EC4899?style=flat-square&labelColor=141414&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:umairhabibabc@gmail.com"><img src="https://img.shields.io/badge/Email-umairhabibabc%40gmail.com-F59E0B?style=flat-square&labelColor=141414&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://umairhabib.vercel.app/?ref=github-profile"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/umair-habib-developer/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="mailto:umairhabibabc@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated"><b>All repositories</b></a>
 </p>
-
-<br/>
 
 ## Featured projects
 
@@ -84,10 +75,6 @@
 </tr>
 </table>
 <!--END_SECTION:featured-->
-
-<p align="center">
-  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated"><img src="https://img.shields.io/badge/All%20repositories-%E2%86%92-8B5CF6?style=flat-square&labelColor=141414&logo=github&logoColor=white" alt="Browse all repositories" /></a>
-</p>
 
 ## About me
 
