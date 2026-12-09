@@ -1,10 +1,9 @@
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--  Sections between START_SECTION / END_SECTION markers are written by     -->
-<!--  .github/workflows/update-readme.yml every 6 hours. Edit everything else -->
-<!--  by hand, but keep those markers.                                        -->
-<!--  Owner: Umair Habib. Last reviewed: Nov 2026. Review the hand-written     -->
-<!--  parts when your role changes, you ship a new flagship project, you start -->
-<!--  a job search, or you give a talk.                                        -->
+<!--  Sections between START_SECTION / END_SECTION markers, and the cards in   -->
+<!--  assets/generated, are written by .github/workflows/update-readme.yml     -->
+<!--  every 6 hours. Edit everything else by hand, but keep those markers.     -->
+<!--  Colours match the portfolio: night #141414, violet #8B5CF6,              -->
+<!--  pink #EC4899, amber #F59E0B. Owner: Umair Habib. Reviewed Dec 2026.      -->
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
 
 <p align="center">
@@ -12,30 +11,31 @@
 </p>
 
 <h1 align="center">Umair Habib</h1>
-<p align="center"><b>Associate Software Engineer</b> · Full-Stack Web &amp; Mobile Developer</p>
-<p align="center">I ship full-stack web and mobile products end to end (SaaS platforms, ERPs and education portals) with Next.js, Flutter and Python.</p>
 
 <p align="center">
-  <a href="https://umairhabib.vercel.app/">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=760&height=45&lines=Building+full-stack+web+%26+mobile+products;Next.js+%C2%B7+React+%C2%B7+Flutter+%C2%B7+Python+%C2%B7+PostgreSQL;Shipping+SaaS+platforms%2C+ERPs+%26+education+portals" alt="Building full-stack web and mobile products with Next.js, React, Flutter, Python and PostgreSQL" />
-  </a>
-  <br/>
-  <a href="https://umairhabib.vercel.app/">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3600&pause=1000&color=FB923C&center=true&vCenter=true&width=620&height=30&lines=Clean+code+%C2%B7+Scalable+architecture+%C2%B7+Real+impact" alt="Clean code, scalable architecture, real impact" />
+  <b>Associate Software Engineer at GalvanAI</b> · Islamabad, Pakistan
+</p>
+
+<p align="center">
+  I take products from the database schema to production: multi-tenant SaaS on Next.js, FastAPI and PostgreSQL,<br/>
+  AI features with OpenAI and Gemini, and Flutter apps released on Android.
+</p>
+
+<p align="center">
+  <a href="https://umairhabib.vercel.app/?ref=github-profile">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3200&pause=1200&color=EC4899&center=true&vCenter=true&width=640&height=36&lines=From+the+schema+to+the+screen;Next.js+%C2%B7+FastAPI+%C2%B7+PostgreSQL+%C2%B7+Flutter;Auth%2C+roles%2C+billing+and+AI+features%2C+shipped" alt="From the schema to the screen. Next.js, FastAPI, PostgreSQL and Flutter." />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://umairhabib.vercel.app/?ref=github-profile"><img src="https://img.shields.io/badge/Portfolio-1E3A8A?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/umair-habib-developer/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:umairhabibabc@gmail.com"><img src="https://img.shields.io/badge/Email-FB923C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <img src="https://img.shields.io/badge/Open%20to-Collaboration-38BDF8?style=for-the-badge" alt="Open to collaboration" />
+  <a href="https://umairhabib.vercel.app/?ref=github-profile"><img src="https://img.shields.io/badge/Portfolio-umairhabib.vercel.app-8B5CF6?style=flat-square&labelColor=141414" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/umair-habib-developer/"><img src="https://img.shields.io/badge/LinkedIn-umair--habib--developer-EC4899?style=flat-square&labelColor=141414&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:umairhabibabc@gmail.com"><img src="https://img.shields.io/badge/Email-umairhabibabc%40gmail.com-F59E0B?style=flat-square&labelColor=141414&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
+<br/>
 
-<!-- ═══════════════════════════ FEATURED PROJECTS ═════════════════════════ -->
-
-## 🚀 Featured Projects
+## Featured projects
 
 <!-- Pin repositories on your profile to choose these. Otherwise the best public repos are picked. -->
 <!--START_SECTION:featured-->
@@ -86,14 +86,10 @@
 <!--END_SECTION:featured-->
 
 <p align="center">
-  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated">
-    <img src="https://img.shields.io/badge/Browse%20all%20repositories-1F222E?style=for-the-badge&logo=github&logoColor=white" alt="Browse all repositories" />
-  </a>
+  <a href="https://github.com/Umair-Habibx123?tab=repositories&sort=updated"><img src="https://img.shields.io/badge/All%20repositories-%E2%86%92-8B5CF6?style=flat-square&labelColor=141414&logo=github&logoColor=white" alt="Browse all repositories" /></a>
 </p>
 
-<!-- ═══════════════════════════════ ABOUT ═════════════════════════════════ -->
-
-## 👨‍💻 About Me
+## About me
 
 <table>
 <tr>
@@ -101,15 +97,14 @@
 
 ```typescript
 const umair = {
-  role:      "Associate Software Engineer @ galvanai",
-  based:     "Rawalpindi / Islamabad, Pakistan 🇵🇰",
-  education: "B.S. Software Engineering — NUML (2021–2025)",
-  focus:     ["Full-Stack Web", "Mobile", "AI-powered SaaS"],
-  frontend:  ["Next.js", "React", "Angular", "TypeScript"],
-  mobile:    ["Flutter", "Android"],
-  backend:   ["Python", "Flask", "Node.js", "REST APIs"],
-  data:      ["PostgreSQL", "Firebase", "SQLite", "AWS"],
-  values:    ["Scalable architecture", "Clean code"],
+  role:      "Associate Software Engineer @ GalvanAI",
+  based:     "Islamabad, Pakistan",
+  education: "BS Software Engineering, NUML (2021–2025)",
+  builds:    ["Multi-tenant SaaS", "AI products", "Flutter apps"],
+  web:       ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  backend:   ["FastAPI", "Node.js", "PostgreSQL", "Stripe"],
+  mobile:    ["Flutter", "Dart", "Firebase"],
+  shipping:  ["Docker", "GitHub Actions", "Terraform", "AWS"],
 };
 ```
 
@@ -122,37 +117,24 @@ const umair = {
 </tr>
 </table>
 
-> Associate Software Engineer with **1.5+ years** of professional experience delivering full-stack
-> web and mobile applications, with a track record of shipping SaaS platforms, ERP systems,
-> and large-scale education portals.
+At GalvanAI I lead the company's SaaS base template (auth with MFA and passkeys, roles and permissions,
+organizations, Stripe billing) and build AI products for clients. Outside work I ship complete apps
+rather than demos: each one has CI, versioned releases and documentation.
 
-
-<!-- ═══════════════════════════════ TECH STACK ════════════════════════════ -->
-
-## 🛠️ Tech Stack
-
-**Frontend**
+## Tech stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,angular,ts,js,tailwind,html,css&theme=dark&perline=8" alt="Next.js, React, Angular, TypeScript, JavaScript, Tailwind CSS, HTML, CSS" />
-</p>
-
-**Mobile · Backend · Data &amp; Cloud**
-
-<p>
-  <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,python,flask,nodejs,express&theme=dark&perline=8" alt="Flutter, Dart, Android Studio, Python, Flask, Node.js, Express" />
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,fastapi,nodejs,postgres,flutter&theme=dark&perline=8" alt="Next.js, React, TypeScript, Tailwind CSS, FastAPI, Node.js, PostgreSQL, Flutter" />
   <br/>
-  <img src="https://skillicons.dev/icons?i=postgres,firebase,sqlite,aws,git,github,cs,c&theme=dark&perline=8" alt="PostgreSQL, Firebase, SQLite, AWS, Git, GitHub, C#, C" />
+  <img src="https://skillicons.dev/icons?i=dart,firebase,python,docker,githubactions,terraform,aws,nginx&theme=dark&perline=8" alt="Dart, Firebase, Python, Docker, GitHub Actions, Terraform, AWS, Nginx" />
 </p>
 
-<!-- ═══════════════════════════════ GITHUB STATS ══════════════════════════ -->
-
-## 📊 GitHub Stats
+## On GitHub
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/overview-dark.svg" />
-    <img src="./assets/generated/overview-light.svg" width="100%" alt="GitHub overview: contributions, streaks, commits, pull requests, repositories and stars" />
+    <img src="./assets/generated/overview-light.svg" width="100%" alt="GitHub overview: contributions in the last year, streaks, commits, repositories and stars" />
   </picture>
 </p>
 
@@ -163,13 +145,18 @@ const umair = {
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg" />
-    <img src="./assets/generated/activity-light.svg" width="49%" alt="Contribution activity by week over the last 12 months" />
+    <img src="./assets/generated/activity-light.svg" width="49%" alt="Weekly contributions over the last 12 months" />
   </picture>
 </p>
 
-<!-- ═══════════════════════════ RECENT WORK ═══════════════════════════════ -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/heatmap-dark.svg" />
+    <img src="./assets/generated/heatmap-light.svg" width="100%" alt="Contribution calendar for the last 12 months" />
+  </picture>
+</p>
 
-## 🔨 Recently Updated
+## Recently updated
 
 <!--START_SECTION:recent-->
 - **[DriveLens](https://github.com/Umair-Habibx123/DriveLens)** — See what's filling your Windows drive and clean it up safely. Fast scan, clickable… · `HTML` · <sub>updated Nov 9, 2026</sub>
@@ -179,40 +166,28 @@ const umair = {
 - **[Collaborative_Edge_FYP](https://github.com/Umair-Habibx123/Collaborative_Edge_FYP)** — A web-based portal for students, teachers, and industry representatives to collaborate on… · `JavaScript` · <sub>updated Jun 25, 2026</sub>
 <!--END_SECTION:recent-->
 
-## ⚡ Recent Activity
+## Recent activity
 
 <!--START_SECTION:activity-->
 _No public activity in the last few weeks._
 <!--END_SECTION:activity-->
 
-<!-- ═══════════════════════════ CONTRIBUTION SNAKE ════════════════════════ -->
-
-## 🐍 Contribution Snake
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake-dark.svg" />
-    <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/Umair-Habibx123/Umair-Habibx123/output/github-snake.svg" width="100%" />
-  </picture>
-</p>
-
 <div align="center">
 <details>
-  <summary><b>🖥️ &nbsp;Peek at my workspace</b></summary>
+  <summary><b>Peek at my workspace</b></summary>
   <br/>
   <img src="./assets/gifs/hu-tao-scary-genshin-impact-moewalls-com.gif" width="100%" alt="Animated workspace scene" loading="lazy" />
 </details>
 </div>
 
-<!-- ═══════════════════════════════ CONNECT ═══════════════════════════════ -->
+## Get in touch
 
-## 📫 Let's Connect
-
-Happy to talk about full-stack, web and mobile work, or to collaborate on an interesting product.
-The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/umair-habib-developer/) or [email](mailto:umairhabibabc@gmail.com), and you can see more of my work on my [portfolio](https://umairhabib.vercel.app/?ref=github-profile).
+I'm open to collaboration on SaaS, AI and mobile products. The quickest way to reach me is
+[LinkedIn](https://www.linkedin.com/in/umair-habib-developer/) or [email](mailto:umairhabibabc@gmail.com),
+and the [portfolio](https://umairhabib.vercel.app/?ref=github-profile) has my projects and experience in more detail.
 
 <p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1E3A8A,50:38BDF8,100:FB923C&height=120&section=footer&text=Thanks%20for%20visiting%20%E2%80%94%20let's%20build%20something%20great&fontSize=15&fontColor=ffffff&fontAlignY=72" alt="Thanks for visiting, let's build something great" />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,55:EC4899,100:F59E0B&height=110&section=footer" alt="" />
 </p>
 
 <p align="center">
