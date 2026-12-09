@@ -22,9 +22,8 @@
 <!-- Buttons come from your GitHub profile: website, social accounts and public email. -->
 <!--START_SECTION:links-->
 <p align="center">
-  <a href="https://umairhabib.vercel.app/?ref=github-profile"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-portfolio-dark.svg" /><img src="./assets/generated/button-portfolio-light.svg" width="200" alt="Portfolio" /></picture></a>
+  <a href="https://umairhabib.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-portfolio-dark.svg" /><img src="./assets/generated/button-portfolio-light.svg" width="200" alt="Portfolio" /></picture></a>
   <a href="https://www.linkedin.com/in/umair-habib-developer/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-linkedin-dark.svg" /><img src="./assets/generated/button-linkedin-light.svg" width="200" alt="LinkedIn" /></picture></a>
-  <a href="mailto:umairhabibabc@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/button-email-dark.svg" /><img src="./assets/generated/button-email-light.svg" width="200" alt="Email" /></picture></a>
 </p>
 <!--END_SECTION:links-->
 
@@ -102,6 +101,6 @@
 
 <p align="center">
 <!--START_SECTION:updated-->
-<sub>Updated automatically from live GitHub data · Dec 9, 2026, 3:21 PM UTC</sub>
+<sub>Updated automatically from live GitHub data · Dec 9, 2026, 3:30 PM UTC</sub>
 <!--END_SECTION:updated-->
 </p>
