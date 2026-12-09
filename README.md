@@ -50,7 +50,7 @@
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Umair-Habibx123/firestream">firestream</a></h3>
 <p>Real-time Flutter chat app for Android with Firebase: one-to-one and group chats, images, files and voice notes, admin-controlled groups, online…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; ⭐ 1</p>
+<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
 <p><sub><code>#android-app</code> <code>#chat-application</code> <code>#dart</code> <code>#firebase</code></sub></p>
 </td>
 </tr>
@@ -72,13 +72,13 @@
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Umair-Habibx123/gemini-ai-app">gemini-ai-app</a></h3>
 <p>Flutter chat app for Android powered by Google Gemini: text, images, voice notes, video, PDFs and files, streamed Markdown answers, model fallback…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; ⭐ 1</p>
+<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
 <p><sub><code>#android-app</code> <code>#api</code> <code>#chatbot</code> <code>#dart</code></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Umair-Habibx123/news-app">news-app</a></h3>
 <p>Flutter news reader for Android: headlines by category, search, offline bookmarks, English/Urdu/Arabic UI, light and dark themes. Signed APKs in…</p>
-<p><code>Dart</code> &nbsp;·&nbsp; ⭐ 1</p>
+<p><code>Dart</code> &nbsp;·&nbsp; 1 star</p>
 <p><sub><code>#android-app</code> <code>#apis</code> <code>#dart</code> <code>#flutter</code></sub></p>
 </td>
 </tr>
@@ -171,12 +171,12 @@ rather than demos: each one has CI, versioned releases and documentation.
 <!--START_SECTION:activity-->
 <sub>Last 30 days</sub>
 
-- 🔀 Opened pull request [#4236](undefined) in [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
-- 🍴 Forked [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
-- ⬆️ Pushed 1 commit to [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
-- 🚀 Released `v2.1.0` of [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
-- ⬆️ Pushed 10 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 11, 2026</sub>
-- ⬆️ Pushed 5 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 10, 2026</sub>
+- Opened pull request [#4236](undefined) in [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
+- Forked [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) <sub>· Dec 5, 2026</sub>
+- Pushed 1 commit to [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
+- Released `v2.1.0` of [fortune-teller-cpp](https://github.com/Umair-Habibx123/fortune-teller-cpp) <sub>· Nov 15, 2026</sub>
+- Pushed 10 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 11, 2026</sub>
+- Pushed 5 commits to [Personal-Portfolio](https://github.com/Umair-Habibx123/Personal-Portfolio) <sub>· Nov 10, 2026</sub>
 <!--END_SECTION:activity-->
 
 <div align="center">
@@ -199,6 +199,6 @@ and the [portfolio](https://umairhabib.vercel.app/?ref=github-profile) has my pr
 
 <p align="center">
 <!--START_SECTION:updated-->
-<sub>Updated automatically from live GitHub data · Dec 9, 2026, 11:27 AM UTC</sub>
+<sub>Updated automatically from live GitHub data · Dec 9, 2026, 3:00 PM UTC</sub>
 <!--END_SECTION:updated-->
 </p>
