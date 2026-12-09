@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" viewBox="0 0 860 200" role="img" aria-label="Umair: 961 contributions in the last year, 1,099 all time, 18 public repositories, current streak 1 days">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" viewBox="0 0 860 200" role="img" aria-label="Umair: 962 contributions in the last year, 1,100 all time, 18 public repositories, current streak 1 days">
 <defs>
   <linearGradient id="ov-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#d97706"/></linearGradient>
   <clipPath id="ov-c"><rect width="860" height="200" rx="14"/></clipPath>
@@ -6,9 +6,7 @@
 <style>
   text { font-family: 'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif; }
   .mono { font-family: ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace; }
-  .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards; }
-  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; } }
+  /* No entrance animation: a browser does not run it for images below the fold, which left cards blank. */
 </style>
 <g clip-path="url(#ov-c)">
   <rect width="860" height="200" fill="#fbfbfc"/>
@@ -18,9 +16,9 @@
 <text x="28" y="42" font-size="15" font-weight="600" fill="#1f1f1f">Umair on GitHub</text>
 <text x="832" y="42" font-size="12" text-anchor="end" fill="#66666e" class="mono">on GitHub since 2023</text>
 <g class="in">
-  <text x="28" y="112" font-size="46" font-weight="700" fill="url(#ov-g)" letter-spacing="-1">961</text>
+  <text x="28" y="112" font-size="46" font-weight="700" fill="url(#ov-g)" letter-spacing="-1">962</text>
   <text x="28" y="140" font-size="13" fill="#66666e">contributions in the last 12 months</text>
-  <text x="28" y="168" font-size="11.5" fill="#9999a1" class="mono">1,099 all time · 152 active days</text>
+  <text x="28" y="168" font-size="11.5" fill="#9999a1" class="mono">1,100 all time · 152 active days</text>
 </g><rect x="322" y="70" width="1" height="104" fill="#e3e3e8"/><g class="in" style="animation-delay:80ms">
   <text x="350" y="86" font-size="22" font-weight="600" fill="#1f1f1f">1 day</text>
   <text x="350" y="106" font-size="12" fill="#66666e">Current streak</text>
@@ -30,7 +28,7 @@
   <text x="510.66666666666663" y="106" font-size="12" fill="#66666e">Longest streak</text>
 </g>
 <g class="in" style="animation-delay:180ms">
-  <text x="671.3333333333333" y="86" font-size="22" font-weight="600" fill="#1f1f1f">338</text>
+  <text x="671.3333333333333" y="86" font-size="22" font-weight="600" fill="#1f1f1f">339</text>
   <text x="671.3333333333333" y="106" font-size="12" fill="#66666e">Commits</text>
 </g>
 <g class="in" style="animation-delay:230ms">

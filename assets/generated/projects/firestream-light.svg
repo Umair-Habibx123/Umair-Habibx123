@@ -6,9 +6,7 @@
 <style>
   text { font-family: 'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif; }
   .mono { font-family: ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace; }
-  .in { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards; }
-  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; } }
+  /* No entrance animation: a browser does not run it for images below the fold, which left cards blank. */
 </style>
 <g clip-path="url(#pfirestream-c)">
   <rect width="420" height="196" fill="#fbfbfc"/>
