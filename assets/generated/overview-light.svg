@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" viewBox="0 0 860 200" role="img" aria-label="Umair: 963 contributions in the last year, 1,101 all time, 18 public repositories, current streak 1 days">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="200" viewBox="0 0 860 200" role="img" aria-label="Umair: 963 contributions in the last year, 1,101 all time, 18 public repositories, current streak 0 days">
 <defs>
   <linearGradient id="ov-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#d97706"/></linearGradient>
   <clipPath id="ov-c"><rect width="860" height="200" rx="14"/></clipPath>
@@ -20,7 +20,7 @@
   <text x="28" y="140" font-size="13" fill="#66666e">contributions in the last 12 months</text>
   <text x="28" y="168" font-size="11.5" fill="#9999a1" class="mono">1,101 all time · 152 active days</text>
 </g><rect x="322" y="70" width="1" height="104" fill="#e3e3e8"/><g class="in" style="animation-delay:80ms">
-  <text x="350" y="86" font-size="22" font-weight="600" fill="#1f1f1f">1 day</text>
+  <text x="350" y="86" font-size="22" font-weight="600" fill="#1f1f1f">0 days</text>
   <text x="350" y="106" font-size="12" fill="#66666e">Current streak</text>
 </g>
 <g class="in" style="animation-delay:130ms">
