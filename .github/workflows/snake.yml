@@ -21,7 +21,7 @@ jobs:
           outputs: |
             dist/github-snake.svg?color_snake=#db2777&color_dots=#ececf0,#ddd6fe,#a78bfa,#ec4899,#f59e0b
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#ec4899&color_dots=#1f1f22,#3b2a5c,#7c3aed,#db2777,#f59e0b
-      - uses: crazy-max/ghaction-github-pages@5859b4ea7efe6b470a5b19c570460eae9323aefc # v3.2.0
+      - uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
