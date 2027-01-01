@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" role="img" aria-label="Recently updated: pakistan-youth-portal, ec3-store, practice-ecommerce, Personal-Portfolio, drivelens">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" role="img" aria-label="Recently updated: i-watch-stuff, attendy-sqlite, gemini-ai-app, pakistan-education-portal, attendy">
 <defs>
   <linearGradient id="rw-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
   <clipPath id="rw-c"><rect width="860" height="380" rx="14"/></clipPath>
@@ -18,34 +18,34 @@
 <text x="28" y="66" font-size="11.5" fill="#66666e" class="mono">recently updated</text>
 <text x="456" y="66" font-size="11.5" fill="#66666e" class="mono">last 30 days</text>
 <rect x="432" y="58" width="1" height="302" fill="#2a2a2e"/><g class="in" style="animation-delay:0ms">
-  <circle cx="33" cy="92" r="4.5" fill="#e34c26"/>
-  <text x="46" y="96" font-size="13.5" font-weight="600" fill="#ededf0">pakistan-youth-portal</text>
+  <circle cx="33" cy="92" r="4.5" fill="#f1e05a"/>
+  <text x="46" y="96" font-size="13.5" font-weight="600" fill="#ededf0">i-watch-stuff</text>
   <text x="412" y="96" font-size="11" text-anchor="end" fill="#66666e" class="mono">Jan 1</text>
-  <text x="46" y="115" font-size="12" fill="#9999a1">Angular 16 + Tailwind frontend for a youth career…</text>
+  <text x="46" y="115" font-size="12" fill="#9999a1">A scrapbook of everything I've watched: a hand-drawn…</text>
 </g>
 <g class="in" style="animation-delay:50ms">
-  <circle cx="33" cy="138" r="4.5" fill="#f1e05a"/>
-  <text x="46" y="142" font-size="13.5" font-weight="600" fill="#ededf0">ec3-store</text>
+  <circle cx="33" cy="138" r="4.5" fill="#00B4AB"/>
+  <text x="46" y="142" font-size="13.5" font-weight="600" fill="#ededf0">attendy-sqlite</text>
   <text x="412" y="142" font-size="11" text-anchor="end" fill="#66666e" class="mono">Jan 1</text>
-  <text x="46" y="161" font-size="12" fill="#9999a1">Full-stack React e-commerce store: Firebase auth and…</text>
+  <text x="46" y="161" font-size="12" fill="#9999a1">Offline attendance app for Android (Flutter + SQLite)…</text>
 </g>
 <g class="in" style="animation-delay:100ms">
-  <circle cx="33" cy="184" r="4.5" fill="#663399"/>
-  <text x="46" y="188" font-size="13.5" font-weight="600" fill="#ededf0">practice-ecommerce</text>
+  <circle cx="33" cy="184" r="4.5" fill="#00B4AB"/>
+  <text x="46" y="188" font-size="13.5" font-weight="600" fill="#ededf0">gemini-ai-app</text>
   <text x="412" y="188" font-size="11" text-anchor="end" fill="#66666e" class="mono">Jan 1</text>
-  <text x="46" y="207" font-size="12" fill="#9999a1">HTML/CSS/JS e-commerce project preserved as-is, then…</text>
+  <text x="46" y="207" font-size="12" fill="#9999a1">Flutter chat app for Android powered by Google Gemini…</text>
 </g>
 <g class="in" style="animation-delay:150ms">
-  <circle cx="33" cy="230" r="4.5" fill="#f1e05a"/>
-  <text x="46" y="234" font-size="13.5" font-weight="600" fill="#ededf0">Personal-Portfolio</text>
-  <text x="412" y="234" font-size="11" text-anchor="end" fill="#66666e" class="mono">Dec 19</text>
-  <text x="46" y="253" font-size="12" fill="#9999a1">A personal portfolio website built using React…</text>
+  <circle cx="33" cy="230" r="4.5" fill="#3178c6"/>
+  <text x="46" y="234" font-size="13.5" font-weight="600" fill="#ededf0">pakistan-education-portal</text>
+  <text x="412" y="234" font-size="11" text-anchor="end" fill="#66666e" class="mono">Jan 1</text>
+  <text x="46" y="253" font-size="12" fill="#9999a1">Angular 16 frontend for searching Pakistani…</text>
 </g>
 <g class="in" style="animation-delay:200ms">
-  <circle cx="33" cy="276" r="4.5" fill="#e34c26"/>
-  <text x="46" y="280" font-size="13.5" font-weight="600" fill="#ededf0">drivelens</text>
-  <text x="412" y="280" font-size="11" text-anchor="end" fill="#66666e" class="mono">Dec 12</text>
-  <text x="46" y="299" font-size="12" fill="#9999a1">See what's filling your Windows drive and clean it up…</text>
+  <circle cx="33" cy="276" r="4.5" fill="#00B4AB"/>
+  <text x="46" y="280" font-size="13.5" font-weight="600" fill="#ededf0">attendy</text>
+  <text x="412" y="280" font-size="11" text-anchor="end" fill="#66666e" class="mono">Jan 1</text>
+  <text x="46" y="299" font-size="12" fill="#9999a1">Team attendance app (Flutter + Firebase): one-tap…</text>
 </g><g class="in" style="animation-delay:120ms">
   <rect x="456" y="87" width="6" height="6" rx="1.5" fill="#8b5cf6"/>
   <text x="474" y="96" font-size="13" fill="#ededf0">Pushed 2 commits to drivelens</text>
@@ -73,7 +73,7 @@
 </g>
 <g class="in" style="animation-delay:370ms">
   <rect x="456" y="317" width="6" height="6" rx="1.5" fill="#f59e0b"/>
-  <text x="474" y="326" font-size="13" fill="#ededf0">Opened PR #2 in drivelens</text>
-  <text x="474" y="345" font-size="11" fill="#66666e" class="mono">Dec 12, 2026</text>
+  <text x="474" y="326" font-size="13" fill="#ededf0">Created i-watch-stuff</text>
+  <text x="474" y="345" font-size="11" fill="#66666e" class="mono">Jan 1, 2027</text>
 </g>
 </svg>
